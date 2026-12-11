@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+<meta name="description" content="AI Glance: one free AI tool and one ready-to-use prompt, in a ten-second glance. Built for Meta Ray-Ban Display.">
+<meta name="mrbd-web-app-capable" content="yes">
+<title>AI Glance</title>
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-label="AI Glance">
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">◉</span> AI GLANCE</div>
+    <div id="counter" class="counter">1 / 12</div>
+  </header>
+
+  <section id="card" aria-live="polite">
+    <div id="chip" class="chip">FREE API</div>
+    <h1 id="tool">Gemini</h1>
+    <p id="tagline"></p>
+    <div class="prompt-box">
+      <div class="prompt-label">TRY THIS PROMPT</div>
+      <p id="prompt"></p>
+    </div>
+    <p id="note"></p>
+  </section>
+
+  <section id="saved" class="hidden" aria-live="polite">
+    <h1 class="saved-title">Saved tools</h1>
+    <p id="saved-list"></p>
+    <p class="saved-hint">Press Back to return to today's cards.</p>
+  </section>
+
+  <nav aria-label="Card actions">
+    <button class="focusable" id="btn-prev" type="button">‹ Prev</button>
+    <button class="focusable" id="btn-save" type="button">☆ Save</button>
+    <button class="focusable" id="btn-read" type="button">▶ Read</button>
+    <button class="focusable" id="btn-next" type="button">Next ›</button>
+  </nav>
+  <footer>Arrows move · Enter selects · Esc: saved list</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
