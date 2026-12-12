@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羊毛雷达 Deal Radar — free AI credits, trials & hackathons, traps first</title>
+<meta name="description" content="Tracks free AI credits, trials and hackathons, scored by value vs traps: card binding, auto-renew, ID checks. Bilingual EN/中文.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#f0b429;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:34px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px}
+.lang{display:flex;gap:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+button.on{border-color:var(--acc);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.name{font-size:19px;font-weight:700}.score{font-size:26px;font-weight:800;color:var(--acc);white-space:nowrap}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.bad{color:var(--bad);border-color:var(--bad)}
+.steps{margin:8px 0 0;padding-left:20px;color:var(--tx);font-size:15px}
+.copy{margin-top:10px}
+h2{font-size:22px;margin:34px 0 6px}
+.askbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.askrow{display:flex;gap:8px;flex-wrap:wrap}
+.askrow input{flex:1;min-width:200px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chat{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;border-radius:16px;padding:10px 14px;white-space:pre-line;font-size:15px}
+.msg.user{align-self:flex-end;background:#1f3a5f;border-bottom-right-radius:4px}
+.msg.agent{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .who{font-size:12px;color:var(--acc);font-weight:700;margin-bottom:4px}
+.log{border-left:2px solid var(--line);margin:14px 0 0 6px;padding-left:18px}
+.log div{margin:0 0 14px}
+.log .when{color:var(--acc);font-weight:700;font-size:14px}
+.log p{margin:2px 0;color:var(--mut);font-size:15px}
+footer{color:var(--mut);font-size:13px;margin-top:26px}
+a{color:var(--acc)}
+@media(max-width:560px){h1{font-size:27px}.msg{max-width:100%}}
+</style></head><body><div class="wrap">
+<div class="head">
+<h1>🐑 羊毛雷达 Deal Radar</h1>
+<div class="lang"><button id="lang-en" class="on" onclick="setLang('en')">EN</button><button id="lang-zh" onclick="setLang('zh')">中文</button></div>
+</div>
+<p class="sub" id="sub"></p>
+<div class="filters" id="filters"></div>
+<div id="list"></div>
+
+<h2 id="ask-title"></h2>
+<p class="sub" id="ask-sub"></p>
+<div class="askbox">
+<div class="askrow"><input id="ask-input" type="text"><button id="ask-btn" onclick="askFromInput()"></button></div>
+<div class="presets" id="presets"></div>
+<div class="chat" id="chat"></div>
+</div>
+
+<h2 id="log-title"></h2>
+<div class="log" id="log"></div>
+
+<footer id="footer"></footer>
+</div>
+<script>
+const DEALS=[
+{cat:"hackathon",score:92,deadline:"2026-12-20T15:59+08:00",nocard:true,
+name:{en:"Merry Shipmas Online Hackathon",zh:"Merry Shipmas Online 黑客松"},
+value:{en:"$10,000 prize pool split across sponsor challenges (Linq top prize $1,500 cash)",zh:"奖池 $10,000（拆分多个 sponsor challenge，Linq 最高 $1,500 现金）"},
+tags:[["ok",{en:"Free entry",zh:"免费报名"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Winners file W-8BEN tax form",zh:"中奖要税表 W-8BEN"}],["warn",{en:"Non-US winners may face 30% withholding",zh:"非美国可能代扣 30%"}]],
+steps:{en:["Sign in at app.merryshipmas.com with email, fill the Letter to Santa onboarding","Activate the free ASI:One account to unlock the dashboard (do not use wallet login)","Pick 1 main challenge + up to 2 power-ups; switchable until submit closes","Submission must pass the 2/2/1 feedback gate + a public live link"],
+zh:["用邮箱登录 app.merryshipmas.com，填 Letter to Santa 入职","激活免费 ASI:One 账号解锁仪表盘（别用钱包登录）","选 1 个主挑战 + 最多 2 个 Power-Up，截止前可换","提交要过 2/2/1 反馈门 + 公开 live link"]}},
+{cat:"hackathon",score:85,deadline:"2026-12-23T23:59+00:00",nocard:true,
+name:{en:"Emergent AI Video Fest",zh:"Emergent AI Video Fest"},
+value:{en:"$26,400+ prize pool plus credits, top 200 split the pool",zh:"总奖池 $26,400 + credits，前 200 名分奖"},
+tags:[["ok",{en:"Free credits to generate",zh:"免费 credits 生成"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Must post publicly with hashtags",zh:"要公开发帖带标签"}]],
+steps:{en:["Generate a video with the Emergent Video Agent, keep the outro","Post publicly on X with #EmergentVideoAgent #EmergentVideoFest","Put the entry link in your bio","Same video on other platforms counts as separate entries; best result wins"],
+zh:["用 Emergent Video Agent 生成视频，保留 outro","在 X 公开发帖带 #EmergentVideoAgent #EmergentVideoFest","把参赛链接放进简介","同一视频发其他平台算独立参赛，取最好成绩"]}},
+{cat:"hackathon",score:78,deadline:"2027-01-15T23:59+08:00",nocard:true,
+name:{en:"MLH Global Hack Week: Beginners Week",zh:"MLH Global Hack Week: Beginners Week"},
+value:{en:"Free online challenges + swag draw",zh:"线上免费挑战 + swag 抽奖"},
+tags:[["ok",{en:"Free",zh:"免费"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Swag shipping to China unconfirmed",zh:"swag 是否寄中国未确认"}]],
+steps:{en:["Register at mlh.com and join Beginners Week (starts 2027-01-08)","Add your shipping address to the account and set it as default first","When it opens, work through the free challenge list"],
+zh:["在 mlh.com 注册并报名 Beginners Week（2027-01-08 开赛）","提前补齐账号收货地址，设为默认","开赛后查挑战列表，逐个完成免费挑战"]}},
+{cat:"hackathon",score:74,deadline:"2027-02-11T23:59+08:00",nocard:true,
+name:{en:"MLH Global Hack Week: Agents Week",zh:"MLH Global Hack Week: Agents Week"},
+value:{en:"Free online, agent-themed challenges + swag",zh:"线上免费，agent 主题挑战 + swag"},
+tags:[["ok",{en:"Free",zh:"免费"}],["ok",{en:"No card needed",zh:"不用绑卡"}]],
+steps:{en:["Join Agents Week at mlh.com (2027-02-05 to 2027-02-11)","When it opens, pick challenges that reuse your existing agent"],
+zh:["在 mlh.com 报名 Agents Week（2027-02-05–11）","开赛查挑战列表，优先做能复用现有 agent 的"]}},
+{cat:"trial",score:45,deadline:null,nocard:false,unverified:true,
+name:{en:"ChatGPT Plus one-month free trial",zh:"ChatGPT Plus 一个月免费试用"},
+value:{en:"One month of Plus (test new models), normally $20/mo",zh:"Plus 一个月（可亲测新模型），原价 $20/月"},
+tags:[["bad",{en:"Likely requires a payment method",zh:"大概率要绑支付方式"}],["bad",{en:"Auto-renews at $20 after trial",zh:"到期自动续 $20"}],["warn",{en:"Unverified — deadline not stated, check first",zh:"未核实 — 截止日未写明，先核实"}]],
+steps:{en:["Verify the deadline and card requirement in the email before deciding","No card, or don't want auto-renew? Skip it for now","If you claim it, set a cancel reminder before the trial ends"],
+zh:["先核实邮件里的截止日和绑卡门槛再决定","没卡 / 不想被自动续费就先别领","领了立刻设到期前取消提醒"]}},
+];
+const I18N={
+en:{sub:"Free AI credits, trials and hackathons — traps first, then claim. Score = value × success odds ÷ traps (card binding, auto-renew, ID checks and wallet connecting all cost points). Data hand-verified on 2026-12-12; every deal lists its traps.",
+filters:{all:"All",nocard:"No card needed",hackathon:"Hackathons",trial:"Trials / credits",soon:"Closing in 7 days"},
+empty:"Nothing under this filter yet — try another.",
+deadline:(d,n)=>`Closes ${d}${n!==null?` (${n} days left)`:""}`,noDeadline:"Deadline not stated — verify before claiming",
+copy:"Copy claim checklist",copied:"Copied ✓",traps:"Traps",
+askTitle:"💬 Ask the radar",askSub:"Demo: this box answers locally from the data on this page, in the same format the messaging agent will use. The Linq (texting) and Agentverse (ASI:One) versions of Deal Radar answer exactly like this over chat.",
+askPlaceholder:"Ask e.g. what needs no card?",askBtn:"Ask",
+presets:["What needs no card?","What's closing within 7 days?","What's the top-scored deal?","Show me hackathons"],
+agentName:"🐑 Deal Radar agent · demo",
+logTitle:"🛠 Build log",
+log:[["2026-12-12 · v0.1","Prototype shipped: 5 hand-verified deals with trap tags, filters (no-card / hackathon / trial / closing soon) and copyable claim checklists."],
+["2026-12-12 · v0.2","Bilingual EN/中文 with instant toggle; added the Ask-the-radar demo (local keyword matching over the same data) and this build log. Entered in two Merry Shipmas projects: Linq main challenge + Fetch.ai on Agentverse, both stacked with Shelled."]],
+footer:"Built in public for Merry Shipmas Online by @ameon. Prior-work base: AI Glance (same author's shipped app); the radar scoring and data layer are new for this event. Rules change — always check the official page before claiming.",
+ansHead:{nocard:"No card needed, best first:",soon:"Closing within 7 days:",soonNone:"Nothing closes within 7 days. Nearest deadlines first:",top:"Top-scored deal right now:",hackathon:"Hackathons on the radar:",trial:"Trials / credits on the radar:",fallback:"I match on keywords for now. Try one of these:"},
+scoreWord:"score"},
+zh:{sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分 = 价值 × 成功率 ÷ 门槛（绑卡 / 自动续费 / 证件 / 连钱包都扣分）。数据为 2026-12-12 人工核实版，每条都标了坑。",
+filters:{all:"全部",nocard:"不用绑卡",hackathon:"黑客松",trial:"试用 / credits",soon:"7 天内截止"},
+empty:"这个筛选下暂时没有，换个看看。",
+deadline:(d,n)=>`截止 ${d}${n!==null?`（还剩 ${n} 天）`:""}`,noDeadline:"截止未写明，领取前核实",
+copy:"复制领取清单",copied:"已复制 ✓",traps:"门槛",
+askTitle:"💬 问雷达",askSub:"演示：这个框用本页数据在本地回答，格式与消息 agent 一致。Linq（短信）和 Agentverse（ASI:One）版羊毛雷达在聊天里就是这样回的。",
+askPlaceholder:"比如问：不用绑卡的有哪些？",askBtn:"问",
+presets:["不用绑卡的有哪些？","7 天内截止的有哪些？","最高分的是哪个？","看看黑客松"],
+agentName:"🐑 羊毛雷达 agent · 演示",
+logTitle:"🛠 构建日志",
+log:[["2026-12-12 · v0.1","原型上线：5 条人工核实活动，带门槛标签、筛选（不用绑卡 / 黑客松 / 试用 / 即将截止）和可复制领取清单。"],
+["2026-12-12 · v0.2","EN/中文双语即时切换；新增「问雷达」演示（本地关键词匹配同一份数据）和构建日志。参加 Merry Shipmas 双项目：Linq 主挑战 + Fetch.ai Agentverse，都叠 Shelled。"]],
+footer:"Built in public for Merry Shipmas Online by @ameon. 旧代码底座：AI Glance（同作者已上线作品），雷达的评分与数据层为本次新做。规则随时变，领取前以官方页为准。",
+ansHead:{nocard:"不用绑卡的，按分数排：",soon:"7 天内截止的：",soonNone:"7 天内没有截止的，最近的先看：",top:"现在最高分的是：",hackathon:"雷达上的黑客松：",trial:"雷达上的试用 / credits：",fallback:"我现在按关键词匹配，试试这样问："},
+scoreWord:"分"}
+};
+let lang="en",filter="all";
+const $=id=>document.getElementById(id);
+function daysLeft(d){if(!d)return null;return Math.ceil((new Date(d)-Date.now())/864e5)}
+function filterDeals(f){return DEALS.filter(x=>{
+if(f==="all")return true;
+if(f==="nocard")return x.nocard;
+if(f==="soon"){const n=daysLeft(x.deadline);return n!==null&&n<=7&&n>=0}
+return x.cat===f;
+}).sort((a,b)=>b.score-a.score)}
+function dealLine(x){const t=I18N[lang],n=daysLeft(x.deadline);
+const dl=x.deadline?t.deadline(x.deadline.slice(0,10),n):t.noDeadline;
+return `• ${x.name[lang]} — ${x.score} ${t.scoreWord}\n  ${x.value[lang]} · ${dl}\n  ⚠ ${x.tags.map(g=>g[1][lang]).join(" / ")}`}
+function answerQuery(q){
+const t=I18N[lang],s=q.toLowerCase();let head,items;
+if(/card|绑卡|支付/.test(s)){head=t.ansHead.nocard;items=filterDeals("nocard")}
+else if(/7|week|deadline|closing|截止|到期|天内/.test(s)){items=filterDeals("soon");
+if(items.length){head=t.ansHead.soon}else{head=t.ansHead.soonNone;
+items=DEALS.filter(x=>x.deadline).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,2)}}
+else if(/top|best|highest|score|最高|最好|推荐/.test(s)){head=t.ansHead.top;items=filterDeals("all").slice(0,1)}
+else if(/hackathon|黑客松|比赛/.test(s)){head=t.ansHead.hackathon;items=filterDeals("hackathon")}
+else if(/trial|credit|试用|免费/.test(s)){head=t.ansHead.trial;items=filterDeals("trial")}
+else return t.ansHead.fallback+"\n"+t.presets.map(p=>"• "+p).join("\n");
+return head+"\n"+items.map(dealLine).join("\n")}
+function render(){
+const t=I18N[lang];
+document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+$("sub").textContent=t.sub;
+$("filters").innerHTML=Object.keys(t.filters).map(k=>`<button data-f="${k}" class="${k===filter?"on":""}">${t.filters[k]}</button>`).join("");
+$("list").innerHTML=filterDeals(filter).map(x=>{
+const n=daysLeft(x.deadline),i=DEALS.indexOf(x);
+const dl=x.deadline?t.deadline(x.deadline.slice(0,10),n):t.noDeadline;
+return `<div class="card"><div class="top"><div class="name">${x.name[lang]}</div><div class="score">${x.score}</div></div>
+<div class="meta">${x.value[lang]} · ${dl}</div>
+<div class="tags">${x.tags.map(g=>`<span class="tag ${g[0]}">${g[1][lang]}</span>`).join("")}</div>
+<ol class="steps">${x.steps[lang].map(s=>`<li>${s}</li>`).join("")}</ol>
+<button class="copy" onclick="copySteps(this,${i})">${t.copy}</button></div>`;
+}).join("")||`<p class="sub">${t.empty}</p>`;
+$("ask-title").textContent=t.askTitle;$("ask-sub").textContent=t.askSub;
+$("ask-input").placeholder=t.askPlaceholder;$("ask-btn").textContent=t.askBtn;
+$("presets").innerHTML=t.presets.map(p=>`<button onclick="askPreset(this)">${p}</button>`).join("");
+$("log-title").textContent=t.logTitle;
+$("log").innerHTML=t.log.map(e=>`<div><span class="when">${e[0]}</span><p>${e[1]}</p></div>`).join("");
+$("footer").textContent=t.footer;
+$("lang-en").classList.toggle("on",lang==="en");
+$("lang-zh").classList.toggle("on",lang==="zh");
+}
+function setLang(l){lang=l;render()}
+function copySteps(btn,i){const t=I18N[lang],x=DEALS[i];
+const txt=`${x.name[lang]} — ${x.score} ${t.scoreWord}\n${x.value[lang]}\n${t.traps}：${x.tags.map(g=>g[1][lang]).join(" / ")}\n`+x.steps[lang].map((s,j)=>`${j+1}. ${s}`).join("\n");
+navigator.clipboard.writeText(txt).then(()=>{btn.textContent=t.copied;setTimeout(()=>btn.textContent=t.copy,1500)})}
+function ask(q){if(!q.trim())return;const t=I18N[lang];
+$("chat").innerHTML+=`<div class="msg user">${q.replace(/</g,"&lt;")}</div><div class="msg agent"><div class="who">${t.agentName}</div>${answerQuery(q).replace(/</g,"&lt;")}</div>`;
+$("chat").lastChild.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function askFromInput(){ask($("ask-input").value);$("ask-input").value=""}
+function askPreset(btn){ask(btn.textContent)}
+$("filters").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")return;filter=e.target.dataset.f;render()});
+$("ask-input").addEventListener("keydown",e=>{if(e.key==="Enter")askFromInput()});
+render();
+</script></body></html>
