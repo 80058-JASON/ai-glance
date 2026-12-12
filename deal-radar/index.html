@@ -53,6 +53,10 @@ a{color:var(--acc)}
 <div class="filters" id="filters"></div>
 <div id="list"></div>
 
+<h2 id="start-title"></h2>
+<p class="sub" id="start-sub"></p>
+<div class="askbox" id="start-box"></div>
+
 <h2 id="ask-title"></h2>
 <p class="sub" id="ask-sub"></p>
 <div class="askbox">
@@ -112,6 +116,14 @@ deadline:(d,n)=>`Closes ${d}${n!==null?` (${n} days left)`:""}`,noDeadline:"Dead
 copy:"Copy claim checklist",copied:"Copied ✓",traps:"Traps",whyLabel:"Why this score",
 formulaTitle:"Score (0–100) = value × success odds ÷ traps",
 formulaBody:"Value = what you can actually get (cash, credits, swag). Success odds = how likely a normal builder is to really claim it (free entry, many winners, easy steps raise it). Traps subtract: card binding, auto-renew, ID checks and wallet connecting all cost points. A deal can still score high with a trap when the value and odds outweigh the deduction — e.g. a tax form that only matters if you win deducts far less than binding a card that auto-renews. Every card below shows its own breakdown so you can see the deduction, not just the total.",
+startTitle:"🚀 Start here — see an example first",
+startSub:"New here? This worked example uses dummy data so you can see the whole flow before trying it yourself:",
+startSteps:["1 · Ask — tap a preset below (or type your own question), e.g. “What needs no card?”","2 · Read the shortlist — deals come back ranked by score, each with its traps in plain language.","3 · Act — open the top card, hit “Copy claim checklist”, then claim on the official page. Check the traps first: card binding and auto-renew are flagged before you commit."],
+exampleLabel:"Example (dummy data — not a real deal)",
+exampleUser:"Alex (example user): I want free AI credits but I have no card. What should I do?",
+exampleAgent:"🐑 Deal Radar: Start with the “No card needed” filter — top pick right now scores 92/100. ⚠ Trap to know: winners file a W-8BEN tax form, but nothing is charged and no card is asked up front.\n👉 Your next step: copy that card's claim checklist and follow step 1 on the official page. Want the full ranked list? Ask me “What needs no card?”",
+tryExample:"Try this example →",
+nextStep:"👉 Your next step: pick the top card above, copy its claim checklist, and do step 1 on the official page — traps are listed on the card, check them before you commit.",
 askTitle:"💬 Ask the radar",askSub:"Demo: this box answers locally from the data on this page, in the same format the messaging agent will use. The Linq (texting) and Agentverse (ASI:One) versions of Deal Radar answer exactly like this over chat.",
 askPlaceholder:"Ask e.g. what needs no card?",askBtn:"Ask",
 presets:["What needs no card?","What's closing within 7 days?","What's the top-scored deal?","Show me hackathons"],
@@ -119,7 +131,8 @@ agentName:"🐑 Deal Radar agent · demo",
 logTitle:"🛠 Build log",
 log:[["2026-12-12 · v0.1","Prototype shipped: 5 hand-verified deals with trap tags, filters (no-card / hackathon / trial / closing soon) and copyable claim checklists."],
 ["2026-12-12 · v0.2","Bilingual EN/中文 with instant toggle; added the Ask-the-radar demo (local keyword matching over the same data) and this build log. Entered in two Merry Shipmas projects: Linq main challenge + Fetch.ai on Agentverse, both stacked with Shelled."],
-["2026-12-12 · v0.3","Responded to tester feedback: full score formula + per-deal breakdown, trap deductions explicit."]],
+["2026-12-12 · v0.3","Responded to tester feedback: full score formula + per-deal breakdown, trap deductions explicit."],
+["2026-12-12 · v0.4","Responded to tester feedback (@heting): added a Start-here worked example with dummy data (ask → ranked shortlist → next step), a one-tap Try-this-example, and an explicit next-step line at the end of every agent answer."]],
 footer:"Built in public for Merry Shipmas Online by @ameon. Prior-work base: AI Glance (same author's shipped app); the radar scoring and data layer are new for this event. Rules change — always check the official page before claiming.",
 ansHead:{nocard:"No card needed, best first:",soon:"Closing within 7 days:",soonNone:"Nothing closes within 7 days. Nearest deadlines first:",top:"Top-scored deal right now:",hackathon:"Hackathons on the radar:",trial:"Trials / credits on the radar:",fallback:"I match on keywords for now. Try one of these:"},
 scoreWord:"score"},
@@ -130,6 +143,14 @@ deadline:(d,n)=>`截止 ${d}${n!==null?`（还剩 ${n} 天）`:""}`,noDeadline:"
 copy:"复制领取清单",copied:"已复制 ✓",traps:"门槛",whyLabel:"为什么是这个分",
 formulaTitle:"评分（0–100）= 价值 × 成功率 ÷ 门槛陷阱",
 formulaBody:"价值 = 实际能拿到什么（现金、credits、swag）。成功率 = 普通人真能领到的概率（免费报名、中奖名额多、步骤简单都会加分）。陷阱扣分：绑卡、自动续费、证件核查、连钱包都扣分。有坑的条目也可能高分——当价值和成功率盖过扣分时，比如只在中奖时才要填的税表，扣分远小于绑卡后自动续费。下面每张卡都有自己的 breakdown，扣了多少看得见，不只给一个总数。",
+startTitle:"🚀 从这里开始 — 先看个例子",
+startSub:"第一次来？这个完整示例用的是假数据，先看懂整个流程再自己试：",
+startSteps:["1 · 问 — 点下面任意一个预设问题（或自己打字），比如「不用绑卡的有哪些？」","2 · 看清单 — 活动按分数排好返回，每条都把坑写成人话。","3 · 动手 — 打开第一张卡，点「复制领取清单」，再去官方页领取。先看坑：绑卡和自动续费都在你投入之前标出来了。"],
+exampleLabel:"示例（假数据 — 不是真活动）",
+exampleUser:"Alex（示例用户）：我想薅免费 AI credits，但我没卡，该怎么办？",
+exampleAgent:"🐑 羊毛雷达：先用「不用绑卡」筛选——现在第一名 92 分。⚠ 要知道的坑：中奖要填 W-8BEN 税表，但前期不收费、不要卡。\n👉 你的下一步：复制那张卡的领取清单，去官方页做第 1 步。想看完整排名？问我「不用绑卡的有哪些？」",
+tryExample:"试试这个例子 →",
+nextStep:"👉 你的下一步：选上面第一张卡，复制它的领取清单，去官方页做第 1 步——坑都写在卡上，投入前先看。",
 askTitle:"💬 问雷达",askSub:"演示：这个框用本页数据在本地回答，格式与消息 agent 一致。Linq（短信）和 Agentverse（ASI:One）版羊毛雷达在聊天里就是这样回的。",
 askPlaceholder:"比如问：不用绑卡的有哪些？",askBtn:"问",
 presets:["不用绑卡的有哪些？","7 天内截止的有哪些？","最高分的是哪个？","看看黑客松"],
@@ -137,7 +158,8 @@ agentName:"🐑 羊毛雷达 agent · 演示",
 logTitle:"🛠 构建日志",
 log:[["2026-12-12 · v0.1","原型上线：5 条人工核实活动，带门槛标签、筛选（不用绑卡 / 黑客松 / 试用 / 即将截止）和可复制领取清单。"],
 ["2026-12-12 · v0.2","EN/中文双语即时切换；新增「问雷达」演示（本地关键词匹配同一份数据）和构建日志。参加 Merry Shipmas 双项目：Linq 主挑战 + Fetch.ai Agentverse，都叠 Shelled。"],
-["2026-12-12 · v0.3","回应测试者反馈：完整展示评分公式 + 每条活动 breakdown，陷阱扣分写明。"]],
+["2026-12-12 · v0.3","回应测试者反馈：完整展示评分公式 + 每条活动 breakdown，陷阱扣分写明。"],
+["2026-12-12 · v0.4","回应测试者反馈（@heting）：新增「从这里开始」假数据完整示例（提问 → 排名清单 → 下一步）、一键试例子，agent 每次回答末尾加明确的下一步。"]],
 footer:"Built in public for Merry Shipmas Online by @ameon. 旧代码底座：AI Glance（同作者已上线作品），雷达的评分与数据层为本次新做。规则随时变，领取前以官方页为准。",
 ansHead:{nocard:"不用绑卡的，按分数排：",soon:"7 天内截止的：",soonNone:"7 天内没有截止的，最近的先看：",top:"现在最高分的是：",hackathon:"雷达上的黑客松：",trial:"雷达上的试用 / credits：",fallback:"我现在按关键词匹配，试试这样问："},
 scoreWord:"分"}
@@ -164,7 +186,7 @@ else if(/top|best|highest|score|最高|最好|推荐/.test(s)){head=t.ansHead.to
 else if(/hackathon|黑客松|比赛/.test(s)){head=t.ansHead.hackathon;items=filterDeals("hackathon")}
 else if(/trial|credit|试用|免费/.test(s)){head=t.ansHead.trial;items=filterDeals("trial")}
 else return t.ansHead.fallback+"\n"+t.presets.map(p=>"• "+p).join("\n");
-return head+"\n"+items.map(dealLine).join("\n")}
+return head+"\n"+items.map(dealLine).join("\n")+"\n"+t.nextStep}
 function render(){
 const t=I18N[lang];
 document.documentElement.lang=lang==="zh"?"zh-CN":"en";
@@ -181,6 +203,12 @@ return `<div class="card"><div class="top"><div class="name">${x.name[lang]}</di
 <div class="why"><b>${t.whyLabel} · ${x.score}:</b> ${x.why[lang]}</div>
 <button class="copy" onclick="copySteps(this,${i})">${t.copy}</button></div>`;
 }).join("")||`<p class="sub">${t.empty}</p>`;
+$("start-title").textContent=t.startTitle;$("start-sub").textContent=t.startSub;
+$("start-box").innerHTML=t.startSteps.map(s=>`<p style="margin:4px 0">${s}</p>`).join("")
++`<div class="chat"><div class="msg user"><div class="who">${t.exampleLabel}</div>${t.exampleUser}</div>`
++`<div class="msg agent">${t.exampleAgent}</div></div>`
++`<div class="presets"><button onclick="askPreset(this)">${t.presets[0]}</button></div>`
++`<p style="margin:10px 0 0;color:var(--mut);font-size:14px">${t.tryExample} ${t.presets[0]}</p>`;
 $("ask-title").textContent=t.askTitle;$("ask-sub").textContent=t.askSub;
 $("ask-input").placeholder=t.askPlaceholder;$("ask-btn").textContent=t.askBtn;
 $("presets").innerHTML=t.presets.map(p=>`<button onclick="askPreset(this)">${p}</button>`).join("");
