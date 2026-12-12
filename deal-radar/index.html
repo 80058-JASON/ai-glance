@@ -16,6 +16,11 @@ button.on{border-color:var(--acc);color:var(--acc)}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .name{font-size:19px;font-weight:700}.score{font-size:26px;font-weight:800;color:var(--acc);white-space:nowrap}
 .meta{color:var(--mut);font-size:14px;margin:4px 0 8px}
+.formula{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-size:15px}
+.formula .ft{font-weight:800;color:var(--acc);font-size:17px;margin-bottom:4px}
+.formula p{margin:4px 0;color:var(--mut)}
+.why{font-size:13px;color:var(--mut);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.why b{color:var(--acc)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut)}
 .tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.bad{color:var(--bad);border-color:var(--bad)}
@@ -44,6 +49,7 @@ a{color:var(--acc)}
 <div class="lang"><button id="lang-en" class="on" onclick="setLang('en')">EN</button><button id="lang-zh" onclick="setLang('zh')">中文</button></div>
 </div>
 <p class="sub" id="sub"></p>
+<div class="formula" id="formula"></div>
 <div class="filters" id="filters"></div>
 <div id="list"></div>
 
@@ -65,30 +71,35 @@ const DEALS=[
 {cat:"hackathon",score:92,deadline:"2026-12-20T15:59+08:00",nocard:true,
 name:{en:"Merry Shipmas Online Hackathon",zh:"Merry Shipmas Online 黑客松"},
 value:{en:"$10,000 prize pool split across sponsor challenges (Linq top prize $1,500 cash)",zh:"奖池 $10,000（拆分多个 sponsor challenge，Linq 最高 $1,500 现金）"},
+why:{en:"Value: high — $10,000 pool, top cash prize $1,500. Odds: free to enter and challenges are switchable until the deadline, but it is still a judged competition. Trap deduction: small — no card up front; the W-8BEN / possible 30% withholding only bite if you win, so the score stays high despite that trap.",zh:"价值：高——奖池 $10,000，最高现金奖 $1,500。成功率：免费报名、截止前可换挑战，但毕竟是评审制比赛。陷阱扣分：小——前期不用绑卡，W-8BEN / 可能代扣 30% 只在中奖时才发生，所以有这个坑分数仍然高。"},
 tags:[["ok",{en:"Free entry",zh:"免费报名"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Winners file W-8BEN tax form",zh:"中奖要税表 W-8BEN"}],["warn",{en:"Non-US winners may face 30% withholding",zh:"非美国可能代扣 30%"}]],
 steps:{en:["Sign in at app.merryshipmas.com with email, fill the Letter to Santa onboarding","Activate the free ASI:One account to unlock the dashboard (do not use wallet login)","Pick 1 main challenge + up to 2 power-ups; switchable until submit closes","Submission must pass the 2/2/1 feedback gate + a public live link"],
 zh:["用邮箱登录 app.merryshipmas.com，填 Letter to Santa 入职","激活免费 ASI:One 账号解锁仪表盘（别用钱包登录）","选 1 个主挑战 + 最多 2 个 Power-Up，截止前可换","提交要过 2/2/1 反馈门 + 公开 live link"]}},
 {cat:"hackathon",score:85,deadline:"2026-12-23T23:59+00:00",nocard:true,
 name:{en:"Emergent AI Video Fest",zh:"Emergent AI Video Fest"},
 value:{en:"$26,400+ prize pool plus credits, top 200 split the pool",zh:"总奖池 $26,400 + credits，前 200 名分奖"},
+why:{en:"Value: high — $26,400+ pool plus credits. Odds: better than winner-take-all because the top 200 split the pool. Trap deduction: small — no card; you must post publicly with the hashtags and keep the outro.",zh:"价值：高——奖池 $26,400+ 外加 credits。成功率：前 200 名分奖，比赢家通吃好拿。陷阱扣分：小——不用绑卡，但要公开发帖带标签、保留 outro。"},
 tags:[["ok",{en:"Free credits to generate",zh:"免费 credits 生成"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Must post publicly with hashtags",zh:"要公开发帖带标签"}]],
 steps:{en:["Generate a video with the Emergent Video Agent, keep the outro","Post publicly on X with #EmergentVideoAgent #EmergentVideoFest","Put the entry link in your bio","Same video on other platforms counts as separate entries; best result wins"],
 zh:["用 Emergent Video Agent 生成视频，保留 outro","在 X 公开发帖带 #EmergentVideoAgent #EmergentVideoFest","把参赛链接放进简介","同一视频发其他平台算独立参赛，取最好成绩"]}},
 {cat:"hackathon",score:78,deadline:"2027-01-15T23:59+08:00",nocard:true,
 name:{en:"MLH Global Hack Week: Beginners Week",zh:"MLH Global Hack Week: Beginners Week"},
 value:{en:"Free online challenges + swag draw",zh:"线上免费挑战 + swag 抽奖"},
+why:{en:"Value: modest — swag and a draw, no cash. Odds: free online challenges are easy to enter and finish. Trap deduction: medium — no card, but whether swag ships to China is unconfirmed, which caps the score.",zh:"价值：一般——只有 swag 和抽奖，没有现金。成功率：线上免费挑战，报名和完成都容易。陷阱扣分：中等——不用绑卡，但 swag 是否寄中国未确认，这一项压住了分数。"},
 tags:[["ok",{en:"Free",zh:"免费"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Swag shipping to China unconfirmed",zh:"swag 是否寄中国未确认"}]],
 steps:{en:["Register at mlh.com and join Beginners Week (starts 2027-01-08)","Add your shipping address to the account and set it as default first","When it opens, work through the free challenge list"],
 zh:["在 mlh.com 注册并报名 Beginners Week（2027-01-08 开赛）","提前补齐账号收货地址，设为默认","开赛后查挑战列表，逐个完成免费挑战"]}},
 {cat:"hackathon",score:74,deadline:"2027-02-11T23:59+08:00",nocard:true,
 name:{en:"MLH Global Hack Week: Agents Week",zh:"MLH Global Hack Week: Agents Week"},
 value:{en:"Free online, agent-themed challenges + swag",zh:"线上免费，agent 主题挑战 + swag"},
+why:{en:"Value: modest — swag, no cash, and it starts later (2027-02-05). Odds: good if you can reuse an existing agent. Trap deduction: none found — free, no card; the lower score is about value and timing, not traps.",zh:"价值：一般——只有 swag、没有现金，且开赛较晚（2027-02-05）。成功率：能复用现有 agent 的话不错。陷阱扣分：未发现——免费、不用绑卡；分数较低是价值和时间的问题，不是坑的问题。"},
 tags:[["ok",{en:"Free",zh:"免费"}],["ok",{en:"No card needed",zh:"不用绑卡"}]],
 steps:{en:["Join Agents Week at mlh.com (2027-02-05 to 2027-02-11)","When it opens, pick challenges that reuse your existing agent"],
 zh:["在 mlh.com 报名 Agents Week（2027-02-05–11）","开赛查挑战列表，优先做能复用现有 agent 的"]}},
 {cat:"trial",score:45,deadline:null,nocard:false,unverified:true,
 name:{en:"ChatGPT Plus one-month free trial",zh:"ChatGPT Plus 一个月免费试用"},
 value:{en:"One month of Plus (test new models), normally $20/mo",zh:"Plus 一个月（可亲测新模型），原价 $20/月"},
+why:{en:"Value: one month of Plus, normally $20/mo. Odds: uncertain — the deadline is not stated and the offer is unverified. Trap deduction: large — likely requires a payment method and auto-renews at $20, which is why a 'free' month scores only 45.",zh:"价值：Plus 一个月，原价 $20/月。成功率：不确定——截止日未写明、活动未核实。陷阱扣分：大——大概率要绑支付方式、到期自动续 $20，所以「免费」一个月也只有 45 分。"},
 tags:[["bad",{en:"Likely requires a payment method",zh:"大概率要绑支付方式"}],["bad",{en:"Auto-renews at $20 after trial",zh:"到期自动续 $20"}],["warn",{en:"Unverified — deadline not stated, check first",zh:"未核实 — 截止日未写明，先核实"}]],
 steps:{en:["Verify the deadline and card requirement in the email before deciding","No card, or don't want auto-renew? Skip it for now","If you claim it, set a cancel reminder before the trial ends"],
 zh:["先核实邮件里的截止日和绑卡门槛再决定","没卡 / 不想被自动续费就先别领","领了立刻设到期前取消提醒"]}},
@@ -98,14 +109,17 @@ en:{sub:"Free AI credits, trials and hackathons — traps first, then claim. Sco
 filters:{all:"All",nocard:"No card needed",hackathon:"Hackathons",trial:"Trials / credits",soon:"Closing in 7 days"},
 empty:"Nothing under this filter yet — try another.",
 deadline:(d,n)=>`Closes ${d}${n!==null?` (${n} days left)`:""}`,noDeadline:"Deadline not stated — verify before claiming",
-copy:"Copy claim checklist",copied:"Copied ✓",traps:"Traps",
+copy:"Copy claim checklist",copied:"Copied ✓",traps:"Traps",whyLabel:"Why this score",
+formulaTitle:"Score (0–100) = value × success odds ÷ traps",
+formulaBody:"Value = what you can actually get (cash, credits, swag). Success odds = how likely a normal builder is to really claim it (free entry, many winners, easy steps raise it). Traps subtract: card binding, auto-renew, ID checks and wallet connecting all cost points. A deal can still score high with a trap when the value and odds outweigh the deduction — e.g. a tax form that only matters if you win deducts far less than binding a card that auto-renews. Every card below shows its own breakdown so you can see the deduction, not just the total.",
 askTitle:"💬 Ask the radar",askSub:"Demo: this box answers locally from the data on this page, in the same format the messaging agent will use. The Linq (texting) and Agentverse (ASI:One) versions of Deal Radar answer exactly like this over chat.",
 askPlaceholder:"Ask e.g. what needs no card?",askBtn:"Ask",
 presets:["What needs no card?","What's closing within 7 days?","What's the top-scored deal?","Show me hackathons"],
 agentName:"🐑 Deal Radar agent · demo",
 logTitle:"🛠 Build log",
 log:[["2026-12-12 · v0.1","Prototype shipped: 5 hand-verified deals with trap tags, filters (no-card / hackathon / trial / closing soon) and copyable claim checklists."],
-["2026-12-12 · v0.2","Bilingual EN/中文 with instant toggle; added the Ask-the-radar demo (local keyword matching over the same data) and this build log. Entered in two Merry Shipmas projects: Linq main challenge + Fetch.ai on Agentverse, both stacked with Shelled."]],
+["2026-12-12 · v0.2","Bilingual EN/中文 with instant toggle; added the Ask-the-radar demo (local keyword matching over the same data) and this build log. Entered in two Merry Shipmas projects: Linq main challenge + Fetch.ai on Agentverse, both stacked with Shelled."],
+["2026-12-12 · v0.3","Responded to tester feedback: full score formula + per-deal breakdown, trap deductions explicit."]],
 footer:"Built in public for Merry Shipmas Online by @ameon. Prior-work base: AI Glance (same author's shipped app); the radar scoring and data layer are new for this event. Rules change — always check the official page before claiming.",
 ansHead:{nocard:"No card needed, best first:",soon:"Closing within 7 days:",soonNone:"Nothing closes within 7 days. Nearest deadlines first:",top:"Top-scored deal right now:",hackathon:"Hackathons on the radar:",trial:"Trials / credits on the radar:",fallback:"I match on keywords for now. Try one of these:"},
 scoreWord:"score"},
@@ -113,14 +127,17 @@ zh:{sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分
 filters:{all:"全部",nocard:"不用绑卡",hackathon:"黑客松",trial:"试用 / credits",soon:"7 天内截止"},
 empty:"这个筛选下暂时没有，换个看看。",
 deadline:(d,n)=>`截止 ${d}${n!==null?`（还剩 ${n} 天）`:""}`,noDeadline:"截止未写明，领取前核实",
-copy:"复制领取清单",copied:"已复制 ✓",traps:"门槛",
+copy:"复制领取清单",copied:"已复制 ✓",traps:"门槛",whyLabel:"为什么是这个分",
+formulaTitle:"评分（0–100）= 价值 × 成功率 ÷ 门槛陷阱",
+formulaBody:"价值 = 实际能拿到什么（现金、credits、swag）。成功率 = 普通人真能领到的概率（免费报名、中奖名额多、步骤简单都会加分）。陷阱扣分：绑卡、自动续费、证件核查、连钱包都扣分。有坑的条目也可能高分——当价值和成功率盖过扣分时，比如只在中奖时才要填的税表，扣分远小于绑卡后自动续费。下面每张卡都有自己的 breakdown，扣了多少看得见，不只给一个总数。",
 askTitle:"💬 问雷达",askSub:"演示：这个框用本页数据在本地回答，格式与消息 agent 一致。Linq（短信）和 Agentverse（ASI:One）版羊毛雷达在聊天里就是这样回的。",
 askPlaceholder:"比如问：不用绑卡的有哪些？",askBtn:"问",
 presets:["不用绑卡的有哪些？","7 天内截止的有哪些？","最高分的是哪个？","看看黑客松"],
 agentName:"🐑 羊毛雷达 agent · 演示",
 logTitle:"🛠 构建日志",
 log:[["2026-12-12 · v0.1","原型上线：5 条人工核实活动，带门槛标签、筛选（不用绑卡 / 黑客松 / 试用 / 即将截止）和可复制领取清单。"],
-["2026-12-12 · v0.2","EN/中文双语即时切换；新增「问雷达」演示（本地关键词匹配同一份数据）和构建日志。参加 Merry Shipmas 双项目：Linq 主挑战 + Fetch.ai Agentverse，都叠 Shelled。"]],
+["2026-12-12 · v0.2","EN/中文双语即时切换；新增「问雷达」演示（本地关键词匹配同一份数据）和构建日志。参加 Merry Shipmas 双项目：Linq 主挑战 + Fetch.ai Agentverse，都叠 Shelled。"],
+["2026-12-12 · v0.3","回应测试者反馈：完整展示评分公式 + 每条活动 breakdown，陷阱扣分写明。"]],
 footer:"Built in public for Merry Shipmas Online by @ameon. 旧代码底座：AI Glance（同作者已上线作品），雷达的评分与数据层为本次新做。规则随时变，领取前以官方页为准。",
 ansHead:{nocard:"不用绑卡的，按分数排：",soon:"7 天内截止的：",soonNone:"7 天内没有截止的，最近的先看：",top:"现在最高分的是：",hackathon:"雷达上的黑客松：",trial:"雷达上的试用 / credits：",fallback:"我现在按关键词匹配，试试这样问："},
 scoreWord:"分"}
@@ -152,6 +169,7 @@ function render(){
 const t=I18N[lang];
 document.documentElement.lang=lang==="zh"?"zh-CN":"en";
 $("sub").textContent=t.sub;
+$("formula").innerHTML=`<div class="ft">${t.formulaTitle}</div><p>${t.formulaBody}</p>`;
 $("filters").innerHTML=Object.keys(t.filters).map(k=>`<button data-f="${k}" class="${k===filter?"on":""}">${t.filters[k]}</button>`).join("");
 $("list").innerHTML=filterDeals(filter).map(x=>{
 const n=daysLeft(x.deadline),i=DEALS.indexOf(x);
@@ -160,6 +178,7 @@ return `<div class="card"><div class="top"><div class="name">${x.name[lang]}</di
 <div class="meta">${x.value[lang]} · ${dl}</div>
 <div class="tags">${x.tags.map(g=>`<span class="tag ${g[0]}">${g[1][lang]}</span>`).join("")}</div>
 <ol class="steps">${x.steps[lang].map(s=>`<li>${s}</li>`).join("")}</ol>
+<div class="why"><b>${t.whyLabel} · ${x.score}:</b> ${x.why[lang]}</div>
 <button class="copy" onclick="copySteps(this,${i})">${t.copy}</button></div>`;
 }).join("")||`<p class="sub">${t.empty}</p>`;
 $("ask-title").textContent=t.askTitle;$("ask-sub").textContent=t.askSub;
