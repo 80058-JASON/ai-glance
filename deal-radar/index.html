@@ -29,6 +29,7 @@ button.on{border-color:var(--acc);color:var(--acc)}
 .tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.bad{color:var(--bad);border-color:var(--bad)}
 .steps{margin:8px 0 0;padding-left:20px;color:var(--tx);font-size:15px}
 .copy{margin-top:10px}
+.card-details{margin-top:8px}.card-details summary{cursor:pointer;color:var(--acc);font-size:14px}
 h2{font-size:22px;margin:34px 0 6px}
 .askbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .askrow{display:flex;gap:8px;flex-wrap:wrap}
@@ -116,7 +117,7 @@ en:{sub:"Free AI credits, trials and hackathons — traps first, then claim. Sco
 filters:{all:"All",nocard:"No card needed",hackathon:"Hackathons",trial:"Trials / credits",soon:"Closing in 7 days"},
 empty:"Nothing under this filter yet — try another.",
 deadline:(d,n)=>`Closes ${d}${n!==null?` (${n} days left)`:""}`,noDeadline:"Deadline not stated — verify before claiming",
-copy:"Copy claim checklist",copied:"Copied ✓",traps:"Traps",whyLabel:"Why this score",verifiedLabel:"Last verified",
+copy:"Copy claim checklist",copied:"Copied ✓",traps:"Traps",whyLabel:"Why this score",verifiedLabel:"Last verified",detailsLabel:"Claim steps & score breakdown",
 formulaTitle:"Score (0–100) = value × success odds ÷ traps",formulaHint:"▸ how scoring works (tap to expand)",
 formulaBody:"Value = what you can actually get (cash, credits, swag). Success odds = how likely a normal builder is to really claim it (free entry, many winners, easy steps raise it). Traps subtract: card binding, auto-renew, ID checks and wallet connecting all cost points. A deal can still score high with a trap when the value and odds outweigh the deduction — e.g. a tax form that only matters if you win deducts far less than binding a card that auto-renews. Every card below shows its own breakdown so you can see the deduction, not just the total.",
 startTitle:"🚀 Start here — see an example first",
@@ -137,7 +138,8 @@ log:[["2026-12-12 · v0.1","Prototype shipped: 5 hand-verified deals with trap t
 ["2026-12-12 · v0.3","Responded to tester feedback: full score formula + per-deal breakdown, trap deductions explicit."],
 ["2026-12-12 · v0.4","Responded to tester feedback (@heting): added a Start-here worked example with dummy data (ask → ranked shortlist → next step), a one-tap Try-this-example, and an explicit next-step line at the end of every agent answer."],
 ["2026-12-12 · v0.5","Responded to tester feedback (@heting): score-formula box is now collapsed by default (“how scoring works”, tap to expand) so the first deal card is above the fold; full formula and per-deal breakdowns unchanged."],
-["2026-12-13 · v0.6","Responded to tester feedback (@ruizhe): every card (and agent answer line) now shows its last-verified date; footer clarifies the two Shipmas listings are the same radar/dataset under two sponsor challenges (Linq vs Fetch.ai), so testers are not split by accident. Thanks also to @silvana — language toggle confirmed working."]],
+["2026-12-13 · v0.6","Responded to tester feedback (@ruizhe): every card (and agent answer line) now shows its last-verified date; footer clarifies the two Shipmas listings are the same radar/dataset under two sponsor challenges (Linq vs Fetch.ai), so testers are not split by accident. Thanks also to @silvana — language toggle confirmed working."],
+["2026-12-13 · v0.7","Responded to tester feedback (@anwar): cards are now compact for mobile scanning — score, value, deadline, last-verified date and trap tags stay visible; claim steps and score breakdown collapse behind a tap."]],
 footer:"Note: Deal Radar appears twice in Merry Shipmas — same radar and dataset, two messaging layers (Linq texting and Fetch.ai/Agentverse), entered under two sponsor challenges. Built in public for Merry Shipmas Online by @ameon. Prior-work base: AI Glance (same author's shipped app); the radar scoring and data layer are new for this event. Rules change — always check the official page before claiming.",
 ansHead:{nocard:"No card needed, best first:",soon:"Closing within 7 days:",soonNone:"Nothing closes within 7 days. Nearest deadlines first:",top:"Top-scored deal right now:",hackathon:"Hackathons on the radar:",trial:"Trials / credits on the radar:",fallback:"I match on keywords for now. Try one of these:"},
 scoreWord:"score"},
@@ -145,7 +147,7 @@ zh:{sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分
 filters:{all:"全部",nocard:"不用绑卡",hackathon:"黑客松",trial:"试用 / credits",soon:"7 天内截止"},
 empty:"这个筛选下暂时没有，换个看看。",
 deadline:(d,n)=>`截止 ${d}${n!==null?`（还剩 ${n} 天）`:""}`,noDeadline:"截止未写明，领取前核实",
-copy:"复制领取清单",copied:"已复制 ✓",traps:"门槛",whyLabel:"为什么是这个分",verifiedLabel:"核实于",
+copy:"复制领取清单",copied:"已复制 ✓",traps:"门槛",whyLabel:"为什么是这个分",verifiedLabel:"核实于",detailsLabel:"领取步骤与评分明细",
 formulaTitle:"评分（0–100）= 价值 × 成功率 ÷ 门槛陷阱",formulaHint:"▸ 评分怎么算（点开看）",
 formulaBody:"价值 = 实际能拿到什么（现金、credits、swag）。成功率 = 普通人真能领到的概率（免费报名、中奖名额多、步骤简单都会加分）。陷阱扣分：绑卡、自动续费、证件核查、连钱包都扣分。有坑的条目也可能高分——当价值和成功率盖过扣分时，比如只在中奖时才要填的税表，扣分远小于绑卡后自动续费。下面每张卡都有自己的 breakdown，扣了多少看得见，不只给一个总数。",
 startTitle:"🚀 从这里开始 — 先看个例子",
@@ -166,7 +168,8 @@ log:[["2026-12-12 · v0.1","原型上线：5 条人工核实活动，带门槛�
 ["2026-12-12 · v0.3","回应测试者反馈：完整展示评分公式 + 每条活动 breakdown，陷阱扣分写明。"],
 ["2026-12-12 · v0.4","回应测试者反馈（@heting）：新增「从这里开始」假数据完整示例（提问 → 排名清单 → 下一步）、一键试例子，agent 每次回答末尾加明确的下一步。"],
 ["2026-12-12 · v0.5","回应测试者反馈（@heting）：评分公式框默认折叠（「评分怎么算」点开看），第一张活动卡回到首屏；完整公式与每条 breakdown 不变。"],
-["2026-12-13 · v0.6","回应测试者反馈（@ruizhe）：每张卡（及 agent 回答行）新增核实日期；页脚说明 Shipmas 两条参赛是同一雷达/同一份数据、分别参加 Linq 与 Fetch.ai 两个 sponsor challenge，测试者不用纠结选哪条。也感谢 @silvana——语言切换确认好用。"]],
+["2026-12-13 · v0.6","回应测试者反馈（@ruizhe）：每张卡（及 agent 回答行）新增核实日期；页脚说明 Shipmas 两条参赛是同一雷达/同一份数据、分别参加 Linq 与 Fetch.ai 两个 sponsor challenge，测试者不用纠结选哪条。也感谢 @silvana——语言切换确认好用。"],
+["2026-12-13 · v0.7","回应测试者反馈（@anwar）：卡片改为紧凑版方便手机扫读——分数、价值、截止、核实日期和门槛标签保持可见，领取步骤与评分明细折叠、点开看。"]],
 footer:"说明：羊毛雷达在 Merry Shipmas 出现两次——同一雷达、同一份数据，两个消息层（Linq 短信与 Fetch.ai/Agentverse），分别参加两个 sponsor challenge。Built in public for Merry Shipmas Online by @ameon. 旧代码底座：AI Glance（同作者已上线作品），雷达的评分与数据层为本次新做。规则随时变，领取前以官方页为准。",
 ansHead:{nocard:"不用绑卡的，按分数排：",soon:"7 天内截止的：",soonNone:"7 天内没有截止的，最近的先看：",top:"现在最高分的是：",hackathon:"雷达上的黑客松：",trial:"雷达上的试用 / credits：",fallback:"我现在按关键词匹配，试试这样问："},
 scoreWord:"分"}
@@ -206,8 +209,9 @@ const dl=x.deadline?t.deadline(x.deadline.slice(0,10),n):t.noDeadline;
 return `<div class="card"><div class="top"><div class="name">${x.name[lang]}</div><div class="score">${x.score}</div></div>
 <div class="meta">${x.value[lang]} · ${dl} · ${t.verifiedLabel} ${x.verified}</div>
 <div class="tags">${x.tags.map(g=>`<span class="tag ${g[0]}">${g[1][lang]}</span>`).join("")}</div>
+<details class="card-details"><summary>${t.detailsLabel}</summary>
 <ol class="steps">${x.steps[lang].map(s=>`<li>${s}</li>`).join("")}</ol>
-<div class="why"><b>${t.whyLabel} · ${x.score}:</b> ${x.why[lang]}</div>
+<div class="why"><b>${t.whyLabel} · ${x.score}:</b> ${x.why[lang]}</div></details>
 <button class="copy" onclick="copySteps(this,${i})">${t.copy}</button></div>`;
 }).join("")||`<p class="sub">${t.empty}</p>`;
 $("start-title").textContent=t.startTitle;$("start-sub").textContent=t.startSub;
