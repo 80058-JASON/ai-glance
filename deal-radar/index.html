@@ -30,6 +30,10 @@ button.on{border-color:var(--acc);color:var(--acc)}
 .steps{margin:8px 0 0;padding-left:20px;color:var(--tx);font-size:15px}
 .copy{margin-top:10px;margin-right:8px}
 .official{display:inline-block;margin-top:10px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:7px 14px;font-size:14px;text-decoration:none}
+.judge{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px 18px;margin:0 0 18px}
+.judge .jt{font-weight:800;color:var(--acc);width:100%}
+.judge a{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:8px 16px;font-size:15px;text-decoration:none;font-weight:700}
+.judge .hint{color:var(--mut);font-size:13px;width:100%}
 .searchrow{margin:0 0 12px}.searchrow input{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px}
 .loading{color:var(--mut);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
 .card-details{margin-top:8px}.card-details summary{cursor:pointer;color:var(--acc);font-size:14px}
@@ -56,6 +60,10 @@ a{color:var(--acc)}
 <div class="lang"><button id="lang-en" class="on" onclick="setLang('en')">EN</button><button id="lang-zh" onclick="setLang('zh')">中文</button></div>
 </div>
 <p class="sub" id="sub"></p>
+<div class="judge"><div class="jt">⚡ Try the agent live — no login / 直接试 agent，免登录</div>
+<a href="sms:+12055030484?&body=START">📱 Text START (iMessage/SMS)</a>
+<a href="https://asi1.ai/ai/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8" target="_blank" rel="noopener">🤖 Open in ASI:One</a>
+<div class="hint">Text <b>START</b> to +1 (205) 503-0484, then try: <b>no card</b> · <b>deadline</b> · <b>top</b> · <b>hackathon</b> · <b>trial</b>. Same radar inside ASI:One — ask “show me no-card hackathons closing soon”. / 发 START 到 +1 (205) 503-0484，再试「不用绑卡」「截止」「最高」。</div></div>
 <div class="formula" id="formula"></div>
 <div class="searchrow"><input id="search" type="search" placeholder="Search deals… / 搜索活动…"></div>
 <div class="filters" id="filters"></div>
@@ -87,6 +95,13 @@ why:{en:"Value: high — $10,000 pool, top cash prize $1,500. Odds: free to ente
 tags:[["ok",{en:"Free entry",zh:"免费报名"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Winners file W-8BEN tax form",zh:"中奖要税表 W-8BEN"}],["warn",{en:"Non-US winners may face 30% withholding",zh:"非美国可能代扣 30%"}]],
 steps:{en:["Sign in at app.merryshipmas.com with email, fill the Letter to Santa onboarding","Activate the free ASI:One account to unlock the dashboard (do not use wallet login)","Pick 1 main challenge + up to 2 power-ups; switchable until submit closes","Submission must pass the 2/2/1 feedback gate + a public live link"],
 zh:["用邮箱登录 app.merryshipmas.com，填 Letter to Santa 入职","激活免费 ASI:One 账号解锁仪表盘（别用钱包登录）","选 1 个主挑战 + 最多 2 个 Power-Up，截止前可换","提交要过 2/2/1 反馈门 + 公开 live link"]}},
+{cat:"hackathon",score:80,url:"https://ultra-fast-buildathon.fireworks.ai/",verified:"2026-12-16",deadline:"2026-12-21T15:59+08:00",nocard:true,
+name:{en:"Fireworks Ultra-fast Buildathon",zh:"Fireworks Ultra-fast Buildathon"},
+value:{en:"Up to $100,000 prize pool (split unpublished) + 7 days Nexus Pro or $40 credits for approved builders",zh:"奖池最高 $100,000（分配未公布）+ 审核通过送 7 天 Nexus Pro 或 $40 credits"},
+why:{en:"Value: very high headline pool, but the split across tracks/places is unpublished, so expected value is unknowable. Odds: gated — applications are reviewed in waves and only approved builders get Nexus access. Trap deduction: medium — no card to apply, but you must build a brand-new project with Nexus and submit a public repo, demo video and a Nexus usage screenshot.",zh:"价值：奖池数字很大，但赛道/名次分配未公布，期望值算不出来。成功率：有门槛——申请分批审核，通过了才有 Nexus 额度。陷阱扣分：中等——报名不用绑卡，但必须用 Nexus 做全新项目，并交公开仓库、演示视频和 Nexus 用量截图。"},
+tags:[["warn",{en:"Application must be approved first",zh:"须先审核通过"} ],["ok",{en:"No card to apply",zh:"报名不用绑卡"} ],["warn",{en:"Prize split unpublished",zh:"奖金分配未公布"} ],["warn",{en:"Public repo + demo video required",zh:"须公开仓库 + 演示视频"} ]],
+steps:{en:["Register on the official buildathon page with your Nexus email","Wait for approval, then claim 7 days Nexus Pro (or $40 credits)","Build a new project with Nexus Auto; submit repo + demo video + usage screenshot by Dec 21, 15:59 Beijing time"],
+zh:["在官方页用 Nexus 邮箱报名","等审核通过后领 7 天 Nexus Pro（或 $40 credits）","用 Nexus Auto 做新项目；12-21 15:59 前交仓库 + 演示视频 + 用量截图"]}},
 {cat:"hackathon",score:85,url:"https://emergent.sh",verified:"2026-12-12",deadline:"2026-12-23T23:59+00:00",nocard:true,
 name:{en:"Emergent AI Video Fest",zh:"Emergent AI Video Fest"},
 value:{en:"$26,400+ prize pool plus credits, top 200 split the pool",zh:"总奖池 $26,400 + credits，前 200 名分奖"},
@@ -117,7 +132,7 @@ steps:{en:["Verify the deadline and card requirement in the email before decidin
 zh:["先核实邮件里的截止日和绑卡门槛再决定","没卡 / 不想被自动续费就先别领","领了立刻设到期前取消提醒"]}},
 ];
 const I18N={
-en:{sub:"Free AI credits, trials and hackathons — traps first, then claim. Score = value × success odds ÷ traps (card binding, auto-renew, ID checks and wallet connecting all cost points). Data hand-verified on 2026-12-12; every deal lists its traps.",
+en:{sub:"Free AI credits, trials and hackathons — traps first, then claim. Score = value × success odds ÷ traps (card binding, auto-renew, ID checks and wallet connecting all cost points). Hand-verified, latest refresh 2026-12-16 (per-card verified dates); every deal lists its traps.",
 filters:{all:"All",nocard:"No card needed",hackathon:"Hackathons",trial:"Trials / credits",soon:"Closing in 7 days"},
 empty:"Nothing under this filter yet — try another.",
 deadline:(d,n)=>`Closes ${d}${n!==null?` (${n} days left)`:""}`,noDeadline:"Deadline not stated — verify before claiming",
@@ -144,11 +159,11 @@ log:[["2026-12-12 · v0.1","Prototype shipped: 5 hand-verified deals with trap t
 ["2026-12-12 · v0.5","Responded to tester feedback (@heting): score-formula box is now collapsed by default (“how scoring works”, tap to expand) so the first deal card is above the fold; full formula and per-deal breakdowns unchanged."],
 ["2026-12-13 · v0.6","Responded to tester feedback (@ruizhe): every card (and agent answer line) now shows its last-verified date; footer clarifies the two Shipmas listings are the same radar/dataset under two sponsor challenges (Linq vs Fetch.ai), so testers are not split by accident. Thanks also to @silvana — language toggle confirmed working."],
 ["2026-12-13 · v0.7","Responded to tester feedback (@anwar): cards are now compact for mobile scanning — score, value, deadline, last-verified date and trap tags stay visible; claim steps and score breakdown collapse behind a tap."],
-["2026-12-13 · v0.8","Responded to tester feedback (@yuan, @yuanyang): empty “Closing in 7 days” now names the next closing deal and its date; every verified card gets an Official page button (unverified deals say so instead of linking); added text search across name/value/traps; a loading placeholder shows immediately so the page never looks blank inside a test frame."]],
+["2026-12-13 · v0.8","Responded to tester feedback (@yuan, @yuanyang): empty “Closing in 7 days” now names the next closing deal and its date; every verified card gets an Official page button (unverified deals say so instead of linking); added text search across name/value/traps; a loading placeholder shows immediately so the page never looks blank inside a test frame."],["2026-12-16 · v0.9","Judge-ready refresh: one-tap Text START (iMessage/SMS) and ASI:One agent buttons above the fold with example prompts; added Fireworks Ultra-fast Buildathon card (verified 2026-12-16, approval gate and unpublished prize split flagged); START now returns the full ranked list in the messaging agent."]],
 footer:"Note: Deal Radar appears twice in Merry Shipmas — same radar and dataset, two messaging layers (Linq texting and Fetch.ai/Agentverse), entered under two sponsor challenges. Built in public for Merry Shipmas Online by @ameon. Prior-work base: AI Glance (same author's shipped app); the radar scoring and data layer are new for this event. Rules change — always check the official page before claiming.",
 ansHead:{nocard:"No card needed, best first:",soon:"Closing within 7 days:",soonNone:"Nothing closes within 7 days. Nearest deadlines first:",top:"Top-scored deal right now:",hackathon:"Hackathons on the radar:",trial:"Trials / credits on the radar:",fallback:"I match on keywords for now. Try one of these:"},
 scoreWord:"score"},
-zh:{sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分 = 价值 × 成功率 ÷ 门槛（绑卡 / 自动续费 / 证件 / 连钱包都扣分）。数据为 2026-12-12 人工核实版，每条都标了坑。",
+zh:{sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分 = 价值 × 成功率 ÷ 门槛（绑卡 / 自动续费 / 证件 / 连钱包都扣分）。人工核实，最新刷新 2026-12-16（每卡有核实日期），每条都标了坑。",
 filters:{all:"全部",nocard:"不用绑卡",hackathon:"黑客松",trial:"试用 / credits",soon:"7 天内截止"},
 empty:"这个筛选下暂时没有，换个看看。",
 deadline:(d,n)=>`截止 ${d}${n!==null?`（还剩 ${n} 天）`:""}`,noDeadline:"截止未写明，领取前核实",
@@ -175,7 +190,7 @@ log:[["2026-12-12 · v0.1","原型上线：5 条人工核实活动，带门槛�
 ["2026-12-12 · v0.5","回应测试者反馈（@heting）：评分公式框默认折叠（「评分怎么算」点开看），第一张活动卡回到首屏；完整公式与每条 breakdown 不变。"],
 ["2026-12-13 · v0.6","回应测试者反馈（@ruizhe）：每张卡（及 agent 回答行）新增核实日期；页脚说明 Shipmas 两条参赛是同一雷达/同一份数据、分别参加 Linq 与 Fetch.ai 两个 sponsor challenge，测试者不用纠结选哪条。也感谢 @silvana——语言切换确认好用。"],
 ["2026-12-13 · v0.7","回应测试者反馈（@anwar）：卡片改为紧凑版方便手机扫读——分数、价值、截止、核实日期和门槛标签保持可见，领取步骤与评分明细折叠、点开看。"],
-["2026-12-13 · v0.8","回应测试者反馈（@yuan、@yuanyang）：「7 天内截止」空结果会写明下一条截止的活动与日期；已核实卡片新增官方页按钮（未核实的不给链接、明说未核实）；新增按名称/价值/门槛的文本搜索；页面先显示加载提示，在测试框里不再像空白页。"]],
+["2026-12-13 · v0.8","回应测试者反馈（@yuan、@yuanyang）：「7 天内截止」空结果会写明下一条截止的活动与日期；已核实卡片新增官方页按钮（未核实的不给链接、明说未核实）；新增按名称/价值/门槛的文本搜索；页面先显示加载提示，在测试框里不再像空白页。"],["2026-12-16 · v0.9","评委入口刷新：首屏新增一键 Text START（iMessage/SMS）与 ASI:One agent 按钮并附示例问法；新增 Fireworks Ultra-fast Buildathon 卡（2026-12-16 核实，标明审核门槛与奖金分配未公布）；消息 agent 发 START 直接回完整排名清单。"]],
 footer:"说明：羊毛雷达在 Merry Shipmas 出现两次——同一雷达、同一份数据，两个消息层（Linq 短信与 Fetch.ai/Agentverse），分别参加两个 sponsor challenge。Built in public for Merry Shipmas Online by @ameon. 旧代码底座：AI Glance（同作者已上线作品），雷达的评分与数据层为本次新做。规则随时变，领取前以官方页为准。",
 ansHead:{nocard:"不用绑卡的，按分数排：",soon:"7 天内截止的：",soonNone:"7 天内没有截止的，最近的先看：",top:"现在最高分的是：",hackathon:"雷达上的黑客松：",trial:"雷达上的试用 / credits：",fallback:"我现在按关键词匹配，试试这样问："},
 scoreWord:"分"}
