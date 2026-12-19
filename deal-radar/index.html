@@ -2,6 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>羊毛雷达 Deal Radar — free AI credits, trials & hackathons, traps first</title>
 <meta name="description" content="Tracks free AI credits, trials and hackathons, scored by value vs traps: card binding, auto-renew, ID checks. Bilingual EN/中文.">
+<meta property="og:title" content="羊毛雷达 Deal Radar — free AI credits, traps first">
+<meta property="og:description" content="Scores free AI credits, trials and hackathons by value × odds ÷ fine print (card binding, auto-renew, eligibility). Text START to +1 (205) 503-0484 or ask in ASI:One.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://80058-jason.github.io/ai-glance/deal-radar/">
+<meta name="twitter:card" content="summary">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#f0b429;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -52,6 +57,14 @@ h2{font-size:22px;margin:34px 0 6px}
 .log .when{color:var(--acc);font-weight:700;font-size:14px}
 .log p{margin:2px 0;color:var(--mut);font-size:15px}
 footer{color:var(--mut);font-size:13px;margin-top:26px}
+.verdict{font-size:19px;font-weight:700;line-height:1.45;margin:0 0 14px}
+.verdict b{color:var(--acc)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mut)}
+.stat b{color:var(--tx);font-size:17px}
+.proof p{margin:6px 0;color:var(--mut);font-size:15px}
+.proof b{color:var(--tx)}
+.card.expired{opacity:.62}
 a{color:var(--acc)}
 @media(max-width:560px){h1{font-size:27px}.msg{max-width:100%}}
 </style></head><body><div class="wrap">
@@ -59,10 +72,13 @@ a{color:var(--acc)}
 <h1>🐑 羊毛雷达 Deal Radar</h1>
 <div class="lang"><button id="lang-en" class="on" onclick="setLang('en')">EN</button><button id="lang-zh" onclick="setLang('zh')">中文</button></div>
 </div>
+<p class="verdict" id="verdict"></p>
+<div class="stats" id="stats"></div>
 <p class="sub" id="sub"></p>
 <div class="judge"><div class="jt">⚡ Try the agent live — no login / 直接试 agent，免登录</div>
 <a href="sms:+12055030484?&body=START">📱 Text START (iMessage/SMS)</a>
 <a href="https://asi1.ai/ai/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8" target="_blank" rel="noopener">🤖 Open in ASI:One</a>
+<a href="https://agentverse.ai/agents/details/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8/profile" target="_blank" rel="noopener">🧾 Agentverse listing</a>
 <div class="hint">Text <b>START</b> to +1 (205) 503-0484, then try: <b>no card</b> · <b>deadline</b> · <b>top</b> · <b>hackathon</b> · <b>trial</b>. Same radar inside ASI:One — ask “show me no-card hackathons closing soon”. / 发 START 到 +1 (205) 503-0484，再试「不用绑卡」「截止」「最高」。</div></div>
 <div class="formula" id="formula"></div>
 <div class="searchrow"><input id="search" type="search" placeholder="Search deals… / 搜索活动…"></div>
@@ -80,6 +96,9 @@ a{color:var(--acc)}
 <div class="presets" id="presets"></div>
 <div class="chat" id="chat"></div>
 </div>
+
+<h2 id="proof-title"></h2>
+<div class="askbox proof" id="proof"></div>
 
 <h2 id="log-title"></h2>
 <div class="log" id="log"></div>
@@ -102,10 +121,10 @@ why:{en:"Value: very high headline pool, but the split across tracks/places is u
 tags:[["warn",{en:"Application must be approved first",zh:"须先审核通过"} ],["ok",{en:"No card to apply",zh:"报名不用绑卡"} ],["warn",{en:"Prize split unpublished",zh:"奖金分配未公布"} ],["warn",{en:"Public repo + demo video required",zh:"须公开仓库 + 演示视频"} ]],
 steps:{en:["Register on the official buildathon page with your Nexus email","Wait for approval, then claim 7 days Nexus Pro (or $40 credits)","Build a new project with Nexus Auto; submit repo + demo video + usage screenshot by Dec 21, 15:59 Beijing time"],
 zh:["在官方页用 Nexus 邮箱报名","等审核通过后领 7 天 Nexus Pro（或 $40 credits）","用 Nexus Auto 做新项目；12-21 15:59 前交仓库 + 演示视频 + 用量截图"]}},
-{cat:"hackathon",score:85,url:"https://emergent.sh",verified:"2026-12-12",deadline:"2026-12-23T23:59+00:00",nocard:true,
+{cat:"hackathon",score:85,url:"https://emergent.sh/ai-contests/richard-rawlings-emergent-ai-video-fest",verified:"2026-12-19",deadline:"2026-12-23T23:59+00:00",nocard:true,
 name:{en:"Emergent AI Video Fest",zh:"Emergent AI Video Fest"},
-value:{en:"$26,400+ prize pool plus credits, top 200 split the pool",zh:"总奖池 $26,400 + credits，前 200 名分奖"},
-why:{en:"Value: high — $26,400+ pool plus credits. Odds: better than winner-take-all because the top 200 split the pool. Trap deduction: small — no card; you must post publicly with the hashtags and keep the outro.",zh:"价值：高——奖池 $26,400+ 外加 credits。成功率：前 200 名分奖，比赢家通吃好拿。陷阱扣分：小——不用绑卡，但要公开发帖带标签、保留 outro。"},
+value:{en:"$25,000 prize pool, $10,000 top prize, 200 winners; entries close Dec 23, 23:59 UTC",zh:"奖池 $25,000，最高奖 $10,000，200 名获奖；12-23 23:59 UTC 截止报名"},
+why:{en:"Value: high — $25,000 pool with a $10,000 top prize (official page, re-verified 2026-12-19). Odds: better than winner-take-all because 200 entries win, but ranking is by public engagement points, so reach matters. Trap deduction: small — no card; you must post publicly with the hashtags and keep the outro.",zh:"价值：高——奖池 $25,000、最高奖 $10,000（官方页，2026-12-19 复核）。成功率：200 名获奖，比赢家通吃好拿，但按公开互动积分排名，传播量很关键。陷阱扣分：小——不用绑卡，但要公开发帖带标签、保留 outro。"},
 tags:[["ok",{en:"Free credits to generate",zh:"免费 credits 生成"}],["ok",{en:"No card needed",zh:"不用绑卡"}],["warn",{en:"Must post publicly with hashtags",zh:"要公开发帖带标签"}]],
 steps:{en:["Generate a video with the Emergent Video Agent, keep the outro","Post publicly on X with #EmergentVideoAgent #EmergentVideoFest","Put the entry link in your bio","Same video on other platforms counts as separate entries; best result wins"],
 zh:["用 Emergent Video Agent 生成视频，保留 outro","在 X 公开发帖带 #EmergentVideoAgent #EmergentVideoFest","把参赛链接放进简介","同一视频发其他平台算独立参赛，取最好成绩"]}},
@@ -127,12 +146,17 @@ zh:["在 mlh.com 报名 Agents Week（2027-02-05–11）","开赛查挑战列表
 name:{en:"ChatGPT Plus one-month free trial",zh:"ChatGPT Plus 一个月免费试用"},
 value:{en:"One month of Plus (test new models), normally $20/mo",zh:"Plus 一个月（可亲测新模型），原价 $20/月"},
 why:{en:"Value: one month of Plus, normally $20/mo. Odds: uncertain — the deadline is not stated and the offer is unverified. Trap deduction: large — likely requires a payment method and auto-renews at $20, which is why a 'free' month scores only 45.",zh:"价值：Plus 一个月，原价 $20/月。成功率：不确定——截止日未写明、活动未核实。陷阱扣分：大——大概率要绑支付方式、到期自动续 $20，所以「免费」一个月也只有 45 分。"},
-tags:[["bad",{en:"Likely requires a payment method",zh:"大概率要绑支付方式"}],["bad",{en:"Auto-renews at $20 after trial",zh:"到期自动续 $20"}],["warn",{en:"Unverified — deadline not stated, check first",zh:"未核实 — 截止日未写明，先核实"}]],
+tags:[["bad",{en:"Likely requires a payment method",zh:"大概率要绑支付方式"}],["bad",{en:"Auto-renews at $20 after trial",zh:"到期自动续 $20"}],["warn",{en:"Unverified since Dec 12 — deadline not stated, check first",zh:"自 12-12 起未核实 — 截止日未写明，先核实"}]],
 steps:{en:["Verify the deadline and card requirement in the email before deciding","No card, or don't want auto-renew? Skip it for now","If you claim it, set a cancel reminder before the trial ends"],
 zh:["先核实邮件里的截止日和绑卡门槛再决定","没卡 / 不想被自动续费就先别领","领了立刻设到期前取消提醒"]}},
 ];
 const I18N={
-en:{sub:"Free AI credits, trials and hackathons — traps first, then claim. Score = value × success odds ÷ traps (card binding, auto-renew, ID checks and wallet connecting all cost points). Hand-verified, latest refresh 2026-12-16 (per-card verified dates); every deal lists its traps.",
+en:{verdict:"Deal Radar scores <b>free AI credits, trials and hackathons</b> by value × odds ÷ the fine print — <b>card binding, expiry and eligibility traps flagged before you claim</b> — and answers by text (Linq) and in ASI:One chat.",
+stats:[["6","deals tracked"],["5","need no card"],["92","top score today"],["2","messaging layers: Linq + ASI:One"],["0","public inbound texts yet — be the first"]],
+proofTitle:"🧾 For judges — proof & honest status",
+proofHtml:"<p><b>Submitted Dec 17</b> to Merry Shipmas under two sponsor challenges with the same radar/dataset: <b>Linq</b> (texting layer) and <b>Fetch.ai / Agentverse</b> (ASI:One layer), both stacked with the Shelled Power-Up. Results expected Dec 26.</p><p><b>Linq layer:</b> text <b>START</b> to +1 (205) 503-0484 — a poller checks every 5 seconds and auto-replies to <b>no card / deadline / top / hackathon / trial</b>. Honest status: <b>0 public inbound messages so far</b>; the line is live and listening, so judges can be the first. Inbound from a +86 number was tested during the build and never arrived — if a text gets no reply, that is the known open issue, not a dead agent; the ASI:One version answers from the same data.</p><p><b>Fetch.ai layer:</b> <a href=\"https://agentverse.ai/agents/details/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8/profile\" target=\"_blank\" rel=\"noopener\">Agentverse listing</a> · <a href=\"https://asi1.ai/ai/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8\" target=\"_blank\" rel=\"noopener\">ask it in ASI:One</a> (3 trial chats completed during the build).</p><p><b>Source:</b> <a href=\"https://github.com/80058-JASON/ai-glance\" target=\"_blank\" rel=\"noopener\">github.com/80058-JASON/ai-glance</a> — this page is the live dataset both agents answer from. Both listings passed the feedback gate (given 2/2, received 2/2); tester fixes shipped as v0.3–v0.8 in the build log below.</p>",
+expired:(d)=>`Closed ${d} — kept for the record, do not claim`,
+sub:"Free AI credits, trials and hackathons — traps first, then claim. Score = value × success odds ÷ traps (card binding, auto-renew, ID checks and wallet connecting all cost points). Hand-verified, page refreshed 2026-12-19, all official links re-checked live that day (per-card verified dates); every deal lists its traps.",
 filters:{all:"All",nocard:"No card needed",hackathon:"Hackathons",trial:"Trials / credits",soon:"Closing in 7 days"},
 empty:"Nothing under this filter yet — try another.",
 deadline:(d,n)=>`Closes ${d}${n!==null?` (${n} days left)`:""}`,noDeadline:"Deadline not stated — verify before claiming",
@@ -159,11 +183,17 @@ log:[["2026-12-12 · v0.1","Prototype shipped: 5 hand-verified deals with trap t
 ["2026-12-12 · v0.5","Responded to tester feedback (@heting): score-formula box is now collapsed by default (“how scoring works”, tap to expand) so the first deal card is above the fold; full formula and per-deal breakdowns unchanged."],
 ["2026-12-13 · v0.6","Responded to tester feedback (@ruizhe): every card (and agent answer line) now shows its last-verified date; footer clarifies the two Shipmas listings are the same radar/dataset under two sponsor challenges (Linq vs Fetch.ai), so testers are not split by accident. Thanks also to @silvana — language toggle confirmed working."],
 ["2026-12-13 · v0.7","Responded to tester feedback (@anwar): cards are now compact for mobile scanning — score, value, deadline, last-verified date and trap tags stay visible; claim steps and score breakdown collapse behind a tap."],
-["2026-12-13 · v0.8","Responded to tester feedback (@yuan, @yuanyang): empty “Closing in 7 days” now names the next closing deal and its date; every verified card gets an Official page button (unverified deals say so instead of linking); added text search across name/value/traps; a loading placeholder shows immediately so the page never looks blank inside a test frame."],["2026-12-16 · v0.9","Judge-ready refresh: one-tap Text START (iMessage/SMS) and ASI:One agent buttons above the fold with example prompts; added Fireworks Ultra-fast Buildathon card (verified 2026-12-16, approval gate and unpublished prize split flagged); START now returns the full ranked list in the messaging agent."]],
+["2026-12-13 · v0.8","Responded to tester feedback (@yuan, @yuanyang): empty “Closing in 7 days” now names the next closing deal and its date; every verified card gets an Official page button (unverified deals say so instead of linking); added text search across name/value/traps; a loading placeholder shows immediately so the page never looks blank inside a test frame."],["2026-12-16 · v0.9","Judge-ready refresh: one-tap Text START (iMessage/SMS) and ASI:One agent buttons above the fold with example prompts; added Fireworks Ultra-fast Buildathon card (verified 2026-12-16, approval gate and unpublished prize split flagged); START now returns the full ranked list in the messaging agent."],
+["2026-12-19 · v1.0","Post-submission update, all verifiable: both Shipmas entries submitted Dec 17 (results Dec 26). The same Deal Radar was accepted into Burn The Chat and shortlisted for Best Use of Monid ($1,500, judged) — nothing won or paid yet, and we are not claiming otherwise. Monid's co-founder emailed to ask why we tried Monid, and the Linq team emailed about the build; both got replies the same day. Page: one-line verdict and real-numbers strip up top, judge proof section with honest inbound status (still 0), Emergent card corrected to the official $25K pool / Dec 23 close and re-verified today, expired deals now auto-labelled Closed instead of counting negative days, the No-card filter (broken: returned empty) fixed, build log newest-first."]],
 footer:"Note: Deal Radar appears twice in Merry Shipmas — same radar and dataset, two messaging layers (Linq texting and Fetch.ai/Agentverse), entered under two sponsor challenges. Built in public for Merry Shipmas Online by @ameon. Prior-work base: AI Glance (same author's shipped app); the radar scoring and data layer are new for this event. Rules change — always check the official page before claiming.",
 ansHead:{nocard:"No card needed, best first:",soon:"Closing within 7 days:",soonNone:"Nothing closes within 7 days. Nearest deadlines first:",top:"Top-scored deal right now:",hackathon:"Hackathons on the radar:",trial:"Trials / credits on the radar:",fallback:"I match on keywords for now. Try one of these:"},
 scoreWord:"score"},
-zh:{sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分 = 价值 × 成功率 ÷ 门槛（绑卡 / 自动续费 / 证件 / 连钱包都扣分）。人工核实，最新刷新 2026-12-16（每卡有核实日期），每条都标了坑。",
+zh:{verdict:"羊毛雷达按 价值 × 成功率 ÷ 细则 给<b>免费 AI credits、试用和黑客松</b>打分——<b>绑卡、到期、资格门槛在领取前先标出来</b>——并通过短信（Linq）和 ASI:One 聊天直接回答。",
+stats:[["6","条活动在追踪"],["5","条不用绑卡"],["92","今日最高分"],["2","个消息层：Linq + ASI:One"],["0","条公开入站短信 — 来做第一条"]],
+proofTitle:"🧾 给评委 — 证据与真实状态",
+proofHtml:"<p><b>12-17 已提交</b> Merry Shipmas，同一雷达/同一份数据参加两个 sponsor challenge：<b>Linq</b>（短信层）与 <b>Fetch.ai / Agentverse</b>（ASI:One 层），都叠了 Shelled Power-Up。结果预计 12-26。</p><p><b>Linq 层：</b>发 <b>START</b> 到 +1 (205) 503-0484——轮询器每 5 秒检查并自动回复 <b>no card / deadline / top / hackathon / trial</b>。真实状态：<b>至今 0 条公开入站</b>；线路在线监听，评委可以做第一条。构建期测过 +86 号码入站、始终未到达——短信若无回复，是这个已知未解问题，不是 agent 死了；ASI:One 版用同一份数据回答。</p><p><b>Fetch.ai 层：</b><a href=\"https://agentverse.ai/agents/details/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8/profile\" target=\"_blank\" rel=\"noopener\">Agentverse listing</a> · <a href=\"https://asi1.ai/ai/agent1qd5pyz22nef3t7ql30vflw9aetc29l57k59pxtpdy30ajaxm5gm2gxt23a8\" target=\"_blank\" rel=\"noopener\">在 ASI:One 里问它</a>（构建期完成 3 次试聊）。</p><p><b>源码：</b><a href=\"https://github.com/80058-JASON/ai-glance\" target=\"_blank\" rel=\"noopener\">github.com/80058-JASON/ai-glance</a>——本页就是两个 agent 回答所用的实时数据集。两条参赛都过了反馈门（给 2/2、收 2/2），测试者反馈修复见下方构建日志 v0.3–v0.8。</p>",
+expired:(d)=>`已截止 ${d} — 保留记录，不要再领`,
+sub:"免费 AI credits、试用、黑客松——先看门槛再薅。评分 = 价值 × 成功率 ÷ 门槛（绑卡 / 自动续费 / 证件 / 连钱包都扣分）。人工核实，页面 2026-12-19 刷新、当天复查全部官方链接可达（每卡有核实日期），每条都标了坑。",
 filters:{all:"全部",nocard:"不用绑卡",hackathon:"黑客松",trial:"试用 / credits",soon:"7 天内截止"},
 empty:"这个筛选下暂时没有，换个看看。",
 deadline:(d,n)=>`截止 ${d}${n!==null?`（还剩 ${n} 天）`:""}`,noDeadline:"截止未写明，领取前核实",
@@ -190,7 +220,8 @@ log:[["2026-12-12 · v0.1","原型上线：5 条人工核实活动，带门槛�
 ["2026-12-12 · v0.5","回应测试者反馈（@heting）：评分公式框默认折叠（「评分怎么算」点开看），第一张活动卡回到首屏；完整公式与每条 breakdown 不变。"],
 ["2026-12-13 · v0.6","回应测试者反馈（@ruizhe）：每张卡（及 agent 回答行）新增核实日期；页脚说明 Shipmas 两条参赛是同一雷达/同一份数据、分别参加 Linq 与 Fetch.ai 两个 sponsor challenge，测试者不用纠结选哪条。也感谢 @silvana——语言切换确认好用。"],
 ["2026-12-13 · v0.7","回应测试者反馈（@anwar）：卡片改为紧凑版方便手机扫读——分数、价值、截止、核实日期和门槛标签保持可见，领取步骤与评分明细折叠、点开看。"],
-["2026-12-13 · v0.8","回应测试者反馈（@yuan、@yuanyang）：「7 天内截止」空结果会写明下一条截止的活动与日期；已核实卡片新增官方页按钮（未核实的不给链接、明说未核实）；新增按名称/价值/门槛的文本搜索；页面先显示加载提示，在测试框里不再像空白页。"],["2026-12-16 · v0.9","评委入口刷新：首屏新增一键 Text START（iMessage/SMS）与 ASI:One agent 按钮并附示例问法；新增 Fireworks Ultra-fast Buildathon 卡（2026-12-16 核实，标明审核门槛与奖金分配未公布）；消息 agent 发 START 直接回完整排名清单。"]],
+["2026-12-13 · v0.8","回应测试者反馈（@yuan、@yuanyang）：「7 天内截止」空结果会写明下一条截止的活动与日期；已核实卡片新增官方页按钮（未核实的不给链接、明说未核实）；新增按名称/价值/门槛的文本搜索；页面先显示加载提示，在测试框里不再像空白页。"],["2026-12-16 · v0.9","评委入口刷新：首屏新增一键 Text START（iMessage/SMS）与 ASI:One agent 按钮并附示例问法；新增 Fireworks Ultra-fast Buildathon 卡（2026-12-16 核实，标明审核门槛与奖金分配未公布）；消息 agent 发 START 直接回完整排名清单。"],
+["2026-12-19 · v1.0","提交后进展，全部可核：两条 Shipmas 参赛 12-17 已提交（结果 12-26）。同一羊毛雷达被 Burn The Chat 接受并入围 Best Use of Monid（$1,500，评审制）——尚未获奖、未到账，不冒充。Monid 联合创始人来信问为什么试 Monid，Linq 团队来信问构建情况，均已当天回复。页面：首屏一句话结论 + 真实数字条、评委证据区（含入站仍为 0 的真实状态）、Emergent 卡按官方 $25K 奖池 / 12-23 截止修正并于今日复核、过期活动自动标「已截止」不再倒数负天数、修复「不用绑卡」筛选恒为空的 bug、构建日志改为最新在前。"]],
 footer:"说明：羊毛雷达在 Merry Shipmas 出现两次——同一雷达、同一份数据，两个消息层（Linq 短信与 Fetch.ai/Agentverse），分别参加两个 sponsor challenge。Built in public for Merry Shipmas Online by @ameon. 旧代码底座：AI Glance（同作者已上线作品），雷达的评分与数据层为本次新做。规则随时变，领取前以官方页为准。",
 ansHead:{nocard:"不用绑卡的，按分数排：",soon:"7 天内截止的：",soonNone:"7 天内没有截止的，最近的先看：",top:"现在最高分的是：",hackathon:"雷达上的黑客松：",trial:"雷达上的试用 / credits：",fallback:"我现在按关键词匹配，试试这样问："},
 scoreWord:"分"}
@@ -201,25 +232,25 @@ function daysLeft(d){if(!d)return null;return Math.ceil((new Date(d)-Date.now())
 function filterDeals(f){return DEALS.filter(x=>{
 if(f==="nocard"&&!x.nocard)return false;
 if(f==="soon"){const n=daysLeft(x.deadline);if(!(n!==null&&n<=7&&n>=0))return false}
-else if(f!=="all"&&x.cat!==f)return false;
+else if(f!=="all"&&f!=="nocard"&&x.cat!==f)return false;
 if(query){const hay=(x.name.en+" "+x.name.zh+" "+x.value.en+" "+x.value.zh+" "+x.tags.map(g=>g[1].en+" "+g[1].zh).join(" ")).toLowerCase();
 if(!hay.includes(query))return false}
 return true;
-}).sort((a,b)=>b.score-a.score)}
+}).sort((a,b)=>{const ea=a.deadline&&daysLeft(a.deadline)<0?1:0,eb=b.deadline&&daysLeft(b.deadline)<0?1:0;return ea-eb||b.score-a.score})}
 function emptyMessage(t){
 if(query)return t.emptySearch(query);
 if(filter==="soon"){const up=DEALS.filter(x=>x.deadline&&daysLeft(x.deadline)>=0).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline))[0];
 if(up)return t.emptySoon(up.name[lang],up.deadline.slice(0,10),daysLeft(up.deadline))}
 return t.empty}
 function dealLine(x){const t=I18N[lang],n=daysLeft(x.deadline);
-const dl=x.deadline?t.deadline(x.deadline.slice(0,10),n):t.noDeadline;
+const dl=x.deadline?(n<0?t.expired(x.deadline.slice(0,10)):t.deadline(x.deadline.slice(0,10),n)):t.noDeadline;
 return `• ${x.name[lang]} — ${x.score} ${t.scoreWord}\n  ${x.value[lang]} · ${dl} · ${t.verifiedLabel} ${x.verified}\n  ⚠ ${x.tags.map(g=>g[1][lang]).join(" / ")}`}
 function answerQuery(q){
 const t=I18N[lang],s=q.toLowerCase();let head,items;
 if(/card|绑卡|支付/.test(s)){head=t.ansHead.nocard;items=filterDeals("nocard")}
 else if(/7|week|deadline|closing|截止|到期|天内/.test(s)){items=filterDeals("soon");
 if(items.length){head=t.ansHead.soon}else{head=t.ansHead.soonNone;
-items=DEALS.filter(x=>x.deadline).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,2)}}
+items=DEALS.filter(x=>x.deadline&&daysLeft(x.deadline)>=0).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,2)}}
 else if(/top|best|highest|score|最高|最好|推荐/.test(s)){head=t.ansHead.top;items=filterDeals("all").slice(0,1)}
 else if(/hackathon|黑客松|比赛/.test(s)){head=t.ansHead.hackathon;items=filterDeals("hackathon")}
 else if(/trial|credit|试用|免费/.test(s)){head=t.ansHead.trial;items=filterDeals("trial")}
@@ -228,14 +259,16 @@ return head+"\n"+items.map(dealLine).join("\n")+"\n"+t.nextStep}
 function render(){
 const t=I18N[lang];
 document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+$("verdict").innerHTML=t.verdict;
+$("stats").innerHTML=t.stats.map(x=>`<span class="stat"><b>${x[0]}</b> ${x[1]}</span>`).join("");
 $("sub").textContent=t.sub;
 $("formula").innerHTML=`<details><summary class="ft">${t.formulaTitle} <span class="hint">${t.formulaHint}</span></summary><p>${t.formulaBody}</p></details>`;
 $("search").placeholder=t.searchPlaceholder;
 $("filters").innerHTML=Object.keys(t.filters).map(k=>`<button data-f="${k}" class="${k===filter?"on":""}">${t.filters[k]}</button>`).join("");
 $("list").innerHTML=filterDeals(filter).map(x=>{
-const n=daysLeft(x.deadline),i=DEALS.indexOf(x);
-const dl=x.deadline?t.deadline(x.deadline.slice(0,10),n):t.noDeadline;
-return `<div class="card"><div class="top"><div class="name">${x.name[lang]}</div><div class="score">${x.score}</div></div>
+const n=daysLeft(x.deadline),i=DEALS.indexOf(x),exp=x.deadline&&n<0;
+const dl=x.deadline?(exp?t.expired(x.deadline.slice(0,10)):t.deadline(x.deadline.slice(0,10),n)):t.noDeadline;
+return `<div class="card${exp?" expired":""}"><div class="top"><div class="name">${x.name[lang]}</div><div class="score">${x.score}</div></div>
 <div class="meta">${x.value[lang]} · ${dl} · ${t.verifiedLabel} ${x.verified}</div>
 <div class="tags">${x.tags.map(g=>`<span class="tag ${g[0]}">${g[1][lang]}</span>`).join("")}</div>
 <details class="card-details"><summary>${t.detailsLabel}</summary>
@@ -253,7 +286,8 @@ $("ask-title").textContent=t.askTitle;$("ask-sub").textContent=t.askSub;
 $("ask-input").placeholder=t.askPlaceholder;$("ask-btn").textContent=t.askBtn;
 $("presets").innerHTML=t.presets.map(p=>`<button onclick="askPreset(this)">${p}</button>`).join("");
 $("log-title").textContent=t.logTitle;
-$("log").innerHTML=t.log.map(e=>`<div><span class="when">${e[0]}</span><p>${e[1]}</p></div>`).join("");
+$("proof-title").textContent=t.proofTitle;$("proof").innerHTML=t.proofHtml;
+$("log").innerHTML=t.log.slice().reverse().map(e=>`<div><span class="when">${e[0]}</span><p>${e[1]}</p></div>`).join("");
 $("footer").textContent=t.footer;
 $("lang-en").classList.toggle("on",lang==="en");
 $("lang-zh").classList.toggle("on",lang==="zh");
