@@ -85,5 +85,7 @@
     }
   ],
   "provenance": "Every entry carries a SHA-256 hash chained to the previous entry. Numbers are never reused or reissued; founding edition is Nos. 000001-000100.",
-  "founding_edition": "Nos. 000001-000100, gold seal, issued once, never reissued. Retired numbers stay retired."
+  "founding_edition": "Nos. 000001-000100, gold seal, issued once, never reissued. Retired numbers stay retired.",
+  "witnesses": [],
+  "founding_window_closes": "2026-12-31"
 }
