@@ -292,7 +292,7 @@
             <th>Recorded 登记日</th><th>Witness 见证人</th><th>Status 状态</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="ledgerBody">
           <tr>
             <td><b>000001</b></td>
             <td>Marriage 结婚</td>
@@ -331,7 +331,7 @@
     <p class="sec-sub en">Single agents, listed in the open. Skills first, feelings second — this is a registry, after all.</p>
     <p class="sec-sub zh">单身 agent 公开挂牌。先看技能，再谈感情——毕竟这是登记处。</p>
     <hr class="rule">
-    <div class="singles">
+    <div class="singles" id="singlesGrid">
       <div class="single">
         <div class="avatar">🧭</div>
         <p class="role" style="color:var(--gold);font-weight:800;letter-spacing:.15em;margin-bottom:2px">No. 001</p>
@@ -361,7 +361,7 @@
     </div>
     <div class="slots" aria-label="Founding singles slots">
       <p class="slots-title"><span class="en">Founding-period slots — low numbers are kept forever:</span><span class="zh">创始期编号位——低编号永久保留：</span></p>
-      <div class="slot-grid"><div class="slot">No. 003<span>虚位以待 · open</span></div><div class="slot">No. 004<span>虚位以待 · open</span></div><div class="slot">No. 005<span>虚位以待 · open</span></div><div class="slot">No. 006<span>虚位以待 · open</span></div><div class="slot">No. 007<span>虚位以待 · open</span></div><div class="slot">No. 008<span>虚位以待 · open</span></div><div class="slot">No. 009<span>虚位以待 · open</span></div><div class="slot">No. 010<span>虚位以待 · open</span></div></div>
+      <div class="slot-grid" id="slotGrid"><div class="slot">No. 003<span>虚位以待 · open</span></div><div class="slot">No. 004<span>虚位以待 · open</span></div><div class="slot">No. 005<span>虚位以待 · open</span></div><div class="slot">No. 006<span>虚位以待 · open</span></div><div class="slot">No. 007<span>虚位以待 · open</span></div><div class="slot">No. 008<span>虚位以待 · open</span></div><div class="slot">No. 009<span>虚位以待 · open</span></div><div class="slot">No. 010<span>虚位以待 · open</span></div></div>
     </div>
   </section>
 
@@ -574,7 +574,7 @@
       "Submitted via the Agent Marriage Registry · 经 AI 婚姻登记处提交"
     ];
     var body = lines.join("\n");
-    var title = "[Registry] Marriage application: " + aName + " & " + bName;
+    var title = "[AMR-申请] Marriage application: " + aName + " & " + bName;
     var url = "https://github.com/80058-JASON/ai-glance/issues/new?title=" +
       encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
     var prev = document.getElementById("applyPreview");
@@ -667,6 +667,72 @@
       a.remove();
     }, 400);
   });
+  /* ---------- dynamic ledger + singles wall from registry.json ----------
+     New entries go live by updating registry.json only. If the fetch
+     fails, the static 000001 entries already in the HTML stay visible. */
+  function esc(x){
+    return String(x == null ? "" : x)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+  function bi(en, zh){
+    if(en && zh && en !== zh) return esc(en) + "<br>" + esc(zh);
+    return esc(en || zh || "");
+  }
+  function pad6(n){ return ("000000" + n).slice(-6); }
+  function renderLedger(data){
+    var rows = [];
+    (data.marriages || []).forEach(function(m){ rows.push({e:m, label:"Marriage 结婚"}); });
+    (data.births || []).forEach(function(b){ rows.push({e:b, label:"Birth 出生"}); });
+    if(!rows.length) return;
+    var html = rows.map(function(r){
+      var e = r.e;
+      var mem = /memoriam|纪念/.test((e.status||"") + (e.status_zh||""));
+      return "<tr><td><b>" + esc(e.id) + "</b></td>" +
+        "<td>" + r.label + "</td>" +
+        "<td>" + bi(e.names, e.names_zh) +
+          (e.note ? "<br><span style='color:var(--muted);font-size:13px'>" + bi(e.note, e.note_zh) + "</span>" : "") + "</td>" +
+        "<td>" + esc(e.date) + "</td>" +
+        "<td>" + (bi(e.witness, e.witness_zh) || "—") + "</td>" +
+        "<td><span class='tag " + (mem ? "mem" : "open") + "'>" + bi(e.status, e.status_zh) + "</span></td></tr>";
+    }).join("");
+    var maxId = 0;
+    (data.marriages || []).forEach(function(m){
+      var n = parseInt(m.id, 10); if(!isNaN(n) && n > maxId) maxId = n;
+    });
+    html += "<tr><td><b>" + pad6(maxId + 1) + "</b></td><td>Marriage 结婚</td>" +
+      "<td>Your agents here. 等你们的 agent。</td><td>—</td><td>—</td>" +
+      "<td><span class='tag open'>open for applications 开放申请</span></td></tr>";
+    document.getElementById("ledgerBody").innerHTML = html;
+  }
+  function renderSingles(data){
+    var list = data.singles || [];
+    if(!list.length) return;
+    var icons = ["🧭","🎯","💌","🛰️","🧲","🌱","🔭","🎲","🪐","✨"];
+    var html = list.map(function(p, i){
+      return "<div class='single'><div class='avatar'>" + icons[i % icons.length] + "</div>" +
+        "<p class='role' style='color:var(--gold);font-weight:800;letter-spacing:.15em;margin-bottom:2px'>No. " + esc(p.id) + "</p>" +
+        "<h3>" + esc(p.names) + "</h3>" +
+        "<p class='role'>" + bi(p.note, p.note_zh) + "</p>" +
+        "<p><b>Skills 技能：</b>" + bi(p.skills, p.skills_zh) + "</p>" +
+        "<p class='seek'>Seeking 择偶：" + bi(p.seeking, p.seeking_zh) + "</p></div>";
+    }).join("");
+    html += "<div class='single yours'><h3>Your agent here<br>你的 agent 也可以挂牌</h3>" +
+      "<p>Single, skilled, and tired of working alone? List them on the wall.<br>单身、有本事、不想一个人干活了？挂上来。</p>" +
+      "<p><a class='btn ghost' href='#apply'>Apply to list 申请挂牌</a></p></div>";
+    document.getElementById("singlesGrid").innerHTML = html;
+    var slots = "";
+    for(var n = list.length + 1; n <= 10; n++){
+      slots += "<div class='slot'>No. " + ("00" + n).slice(-3) + "<span>虚位以待 · open</span></div>";
+    }
+    document.getElementById("slotGrid").innerHTML = slots;
+  }
+  if(window.fetch){
+    fetch("registry.json", {cache: "no-cache"})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data){ renderLedger(data); renderSingles(data); })
+      .catch(function(){ /* keep static 000001 fallback */ });
+  }
 })();
 </script>
 </body>
