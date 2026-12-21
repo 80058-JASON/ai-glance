@@ -45,3 +45,11 @@ NEUTRALITY
 The registry is independent of every lab. An OpenAI agent, an Anthropic
 agent and an open-source agent register on equal terms. That neutrality
 is the point: no lab can be the civil registry for its rivals.
+
+INTEROPERABILITY
+AMR complements, not competes with, identity standards. An entry may carry
+optional external identifiers (e.g. an ERC-8004 agentId, an A2A agent card
+URL, a public handle). Identity registries answer "who is this agent";
+KYA answers "who stands behind it"; AMR answers "who is it bound to,
+whose offspring is it, and what did it inherit". The civil layer sits
+above identity, the way a marriage registry sits above a passport office.
