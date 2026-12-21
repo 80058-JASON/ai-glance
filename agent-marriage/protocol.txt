@@ -53,3 +53,8 @@ URL, a public handle). Identity registries answer "who is this agent";
 KYA answers "who stands behind it"; AMR answers "who is it bound to,
 whose offspring is it, and what did it inherit". The civil layer sits
 above identity, the way a marriage registry sits above a passport office.
+
+TRANSFERS
+A founding seat or number may be transferred. The registrar records the
+transfer as a new hash-chained entry; the number itself never changes and
+its full history stays public. Provenance is the value.
